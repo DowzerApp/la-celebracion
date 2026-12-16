@@ -17,14 +17,14 @@
     vor1: "One day", vor2: "early", nachT: "We’re celebrating a day early",
     nachP: "New Year’s Eve is on the 31st. We’re raising our glasses on the 30th, with you, good food and music at the Terra IóN winery.",
     k1: "The evening", datum: "30 December 2026", z1: "5 pm", z1T: "Aperitivos at the wine truck", z1P: "Arrive, raise a glass, say hello to everyone. This is where the evening starts.",
-    z2: "8 pm", z2T: "Dinner", z2P: "The buffet opens, with vegetarian, pescatarian and vegan dishes too.",
+    z2: "8 pm", z2T: "Dinner", z2P: "The buffet opens, with vegetarian and pescatarian dishes too.",
     k2: "The place", barT: "A vault, a bar, plenty of wine", k3: "The ticket", pp: "per person", i1: "Buffet", i2: "Drinks", i3: "Live music",
     zahlung: "All included in the price. After you reply, we’ll message you on WhatsApp with how to pay. Your place is confirmed once your payment arrives.",
     k6: "The menu", k6b: "All included in the price", bT: "The buffet", gT: "Drinks and music", b1: "Two kinds of bread", b1p: "with a Mediterranean dip", b2: "Marinated pink tomatoes", b2p: "with burrata and basil", b3: "Caesar salad", b3p: "with fried prawns", b4: "Mediterranean lasagne", b4p: "vegetarian", b5: "Roast beef", b5p: "cooked whole, with potato gratin and béarnaise sauce", b6: "Dessert", b6p: "our take on a Snickers, served in a glass", g1: "Vino Blanco", g1p: "InspiracIóN, the white wine from Terra IóN", g2: "Vino Tinto", g2p: "RebelIóN, the red wine from Terra IóN", g3: "Beer", g3p: "home-brewed", g4: "Water and lemonades", g5: "Live music", g5p: "Line-up to be announced.",
     k4: "Dress code", dressP: "Bring out your very best: evening gown or cocktail dress, suit, black tie or chinos with a shirt. Nothing is too much on this night.",
     dressH: "Ideas for men: suits in blue, grey and sand, black tie, a burgundy dinner jacket, chinos with a shirt.", dressD: "Ideas for women: evening gowns in gold, burgundy and midnight blue, a cocktail dress, a wrap dress, an ivory trouser suit.",
     k5: "Your reply", bis: "by 23 December", zusT: "Are you in?", zusP: "Tell us by Wednesday, 23 December, who’s coming and who eats what. You’ll get everything else on WhatsApp.",
-    fName: "Your name", fPers: "Guests", fDavon: "Of these", veg: "vegetarian", pesc: "pescatarian", vegan: "vegan", fTel: "Your WhatsApp number",
+    fName: "Your name", fPers: "Guests", fDavon: "Of these", veg: "vegetarian", pesc: "pescatarian", fTel: "Your WhatsApp number",
     telH: "Include the country code. We only use your details to plan this gala.", senden: "Confirm my place",
     zuT: "Replies are closed", zuP: "The deadline was 23 December. Please contact your hosts directly.", gast: "A private invitation from Annika, Lisa, Domenic and Moritz", fuss: "Venue: Terra IóN winery, Carretera Capdellà, 07150 Andratx, Mallorca",
     alt1: "Green velvet sofa and floor lamp in front of the bar, with a draped curtain above", alt2: "Stone vault of the wine bar with patterned armchairs, the counter and a view of the barrels",
@@ -48,7 +48,7 @@
       teilText: "Coming to the Pre-New Year’s Eve Gala? 30 December, from 5 pm, Terra IóN winery in Andratx. You can reply here:" },
   };
   let lang = "de";
-  const stand = { personen: 1, vegetarisch: 0, pescetarisch: 0, vegan: 0 }, KOST = ["vegetarisch", "pescetarisch", "vegan"];
+  const stand = { personen: 1, vegetarisch: 0, pescetarisch: 0 }, KOST = ["vegetarisch", "pescetarisch"];
   let fertig = null;
   const von = (new URLSearchParams(location.search).get("von") || "").replace(/[^0-9a-f]/g, "").slice(0, 10);
 
@@ -150,7 +150,7 @@
     if (!G.url) return void ($("#form-f").textContent = W[lang].eAus);
     knopf.disabled = true; const vorher = knopf.innerHTML; knopf.textContent = W[lang].laeuft;
     try {
-      const r = await rpc("gala_zusagen", { p_name: name, p_telefon: telefon, p_personen: stand.personen, p_vegetarisch: stand.vegetarisch, p_pescetarisch: stand.pescetarisch, p_vegan: stand.vegan, p_sprache: lang, p_website: $("#website").value, p_von: von, p_schluessel: schluessel });
+      const r = await rpc("gala_zusagen", { p_name: name, p_telefon: telefon, p_personen: stand.personen, p_vegetarisch: stand.vegetarisch, p_pescetarisch: stand.pescetarisch, p_vegan: 0, p_sprache: lang, p_website: $("#website").value, p_von: von, p_schluessel: schluessel });
       schluessel = r?.schluessel || ""; merken(schluessel);
       const ganz = schluessel ? await rpc("gala_meine", { p_schluessel: schluessel }).catch(() => null) : null;
       fertig = ganz || { name, personen: stand.personen, code: r?.code, treffer: [] }; bestaetigt();
