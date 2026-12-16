@@ -1,0 +1,223 @@
+/* Aufbau: Folien im Wechsel Nacht und Papier. Das gestreckte O aus dem IóN ist Fenster, Rahmen und Regler. */
+@font-face{font-family:Antonio;src:url(fonts/antonio.woff2) format("woff2");font-weight:100 700;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{
+  --nacht:#121A15;--nacht-2:#1B2620;--papier:#F1EDE4;--tinte:#1A1A1A;--salbei:#7B9D85;--gold:#D9B56A;
+  --titel:Antonio,"Arial Narrow",Impact,sans-serif;--text:Inter,system-ui,sans-serif;
+  --aus:cubic-bezier(.23,1,.32,1);--weg:cubic-bezier(.77,0,.175,1);
+  --rand:clamp(1.25rem,5vw,5rem);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--nacht);color:var(--papier);font:400 1.0625rem/1.6 var(--text);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+h1,h2,h3,.gross,.marke,.knopf{font-family:var(--titel);text-transform:uppercase;font-weight:500}
+h2{font-size:clamp(2.75rem,8vw,7rem);line-height:1.04;letter-spacing:.015em;text-wrap:balance}
+/* Das IóN behält wie beim Weingut sein kleines o */
+.ion{text-transform:none}
+.marke{font-size:.875rem;letter-spacing:.12em;font-weight:400}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.folie{position:relative;padding:0 var(--rand)}
+.nacht{background:var(--nacht);color:var(--papier)}
+.papier{background:var(--papier);color:var(--tinte);color-scheme:light}
+.kopf{display:flex;justify-content:space-between;gap:1rem;padding:1.75rem 0;opacity:.78}
+.unterpreis{margin-top:1.75rem}
+.innen{max-width:80rem;margin:0 auto;width:100%}
+
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:3.5rem;padding:.5rem 2rem;border:0;cursor:pointer;
+  background:var(--gold);color:var(--tinte);font-size:1.125rem;letter-spacing:.08em;text-decoration:none;
+  transition:transform 160ms var(--aus),background-color 200ms ease}
+.knopf:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.knopf:hover{background:#E8CB8B}}
+
+/* Leiste */
+.leiste{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:1rem var(--rand);pointer-events:none}
+.leiste>*{pointer-events:auto}
+.sprache{display:flex;background:rgb(18 26 21/.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:99px;padding:.2rem;margin-left:auto}
+.sprache button{min-width:2.75rem;min-height:2.5rem;border:0;border-radius:99px;background:none;color:var(--papier);font:400 .875rem var(--titel);letter-spacing:.1em;cursor:pointer}
+.sprache button[aria-pressed=true]{background:var(--papier);color:var(--tinte)}
+
+/* Auftakt */
+.auftakt{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding-bottom:clamp(2rem,5vh,4rem)}
+.auftakt .bild{position:absolute;inset:-6% 0;will-change:transform}
+.auftakt .bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 64%;opacity:0;animation:blende 27s linear infinite,fahrt 27s linear infinite}
+.auftakt .bild .b1{animation-name:blende-1,fahrt;animation-delay:0s,0s}
+.auftakt .bild .b2{object-position:50% 55%;animation-delay:9s,9s}.auftakt .bild .b3{object-position:50% 45%;animation-delay:18s,18s}
+@keyframes blende-1{0%,30%{opacity:.6}37%,93%{opacity:0}100%{opacity:.6}}
+@keyframes blende{0%{opacity:0}4%,30%{opacity:.6}37%,100%{opacity:0}}
+@keyframes fahrt{from{transform:scale(1.02)}40%,to{transform:scale(1.16)}}
+/* Goldenes Licht hinter dem Zeichen */
+.auftakt .mitte::before{content:"";position:absolute;inset:-10% 0;pointer-events:none;background:radial-gradient(34% 46% at 50% 48%,rgb(217 181 106/.2),transparent 72%);animation:licht 1800ms ease-out both}
+.auftakt::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(18 26 21/.5),rgb(18 26 21/.46) 45%,var(--nacht) 96%)}
+#staub{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.auftakt .mitte{position:relative;z-index:2;flex:1;display:grid;place-items:center;padding:4.5rem 0 1.5rem}
+.logo-auf{display:grid;justify-items:center;gap:clamp(1.25rem,3.2svh,2.25rem);fill:var(--papier)}
+.l-zeichen{height:min(37svh,21rem,78vw);width:auto;overflow:visible}
+.l-schrift{width:min(23rem,76vw);height:auto;overflow:visible}
+.auftakt .unten{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:1.5rem 3rem;align-items:flex-end;justify-content:space-between;width:100%;max-width:80rem;margin:0 auto;animation:auf 800ms var(--aus) 1500ms both}
+.auftakt h1{font-size:clamp(2rem,5.4vw,4.25rem);line-height:1.1;letter-spacing:.02em}
+.auftakt .unten p{font-size:1.125rem;margin-top:.5rem;opacity:.88}
+/* Aufbau wie bei CAPTAN CREW: Punkte, Hilfslinien, Umriss, Fläche, Schriftzug. Zuletzt sprühen die Strahlen. */
+.l-akz,.l-str path,.l-gold{fill:var(--gold)}
+.l-hilfe>*{fill:none;stroke:rgb(241 237 228/.36);stroke-width:2.4;stroke-dasharray:1;stroke-dashoffset:1;animation:zeichnen 1000ms var(--aus) calc(250ms + var(--i)*110ms) forwards,weg 600ms ease 2300ms forwards}
+.l-punkte circle{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.2);animation:punkt 420ms var(--aus) calc(var(--i)*45ms) forwards,weg 500ms ease 2200ms forwards}
+.l-umriss path{fill:none;stroke:var(--papier);stroke-width:4;stroke-dasharray:1;stroke-dashoffset:1;animation:zeichnen 1400ms cubic-bezier(.65,0,.35,1) 650ms forwards,weg 500ms ease 2400ms forwards}
+.l-o,.l-akz{opacity:0;animation:ein 700ms ease-out 1750ms forwards}
+.l-schrift{clip-path:inset(-12% 100% -12% 0);animation:schrift 900ms var(--weg) 1900ms forwards}
+.l-str path{opacity:0;transform-origin:283px 14px;transform:scale(.6);animation:knall 700ms var(--aus) calc(2600ms + var(--i)*45ms) forwards}
+.warten *{animation-play-state:paused!important}
+@keyframes schrift{to{clip-path:inset(-12% 0 -12% 0)}}
+@keyframes zeichnen{to{stroke-dashoffset:0}}@keyframes punkt{to{opacity:1;transform:none}}@keyframes weg{to{opacity:0}}
+@keyframes ein{to{opacity:1}}@keyframes knall{to{opacity:1;transform:none}}@keyframes auf{from{opacity:0;transform:translateY(14px)}}
+@keyframes licht{from{opacity:0;transform:scale(.9)}}
+
+/* Klebende Szenen */
+.szene{position:relative}.buehne{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.fenster{height:260vh}
+.fenster .scheibe{position:absolute;inset:0;will-change:clip-path}
+.fenster .scheibe img{width:100%;height:100%;object-fit:cover;object-position:42% 36%;will-change:transform}
+.fenster .scheibe::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 18%,rgb(18 26 21/.8) 68%,rgb(18 26 21/.94))}
+.fenster .vor{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 var(--rand);will-change:opacity}
+.fenster .vor span{font:500 clamp(2.5rem,8vw,8rem)/1.05 var(--titel);text-transform:uppercase;will-change:transform}
+.fenster .nach{position:absolute;inset:auto var(--rand) clamp(3rem,9vh,6rem);max-width:60rem}
+.fenster .nach p{max-width:36rem;margin-top:1.25rem;font-size:1.1875rem}
+
+.zeit{height:300vh}
+.zeit .buehne{display:flex;flex-direction:column;padding:0 var(--rand)}
+.zeit .raster{flex:1;display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(1.5rem,6vw,6rem);align-items:center}
+.uhr{font:600 clamp(7rem,27vw,25rem)/1 var(--titel);font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:var(--tinte)}
+.halte{position:relative;display:grid}
+.halt{grid-area:1/1;will-change:transform,opacity}
+.halt h2{font-size:clamp(2.25rem,5vw,4.75rem)}.halt p{margin-top:1rem;font-size:1.1875rem;max-width:30rem}
+.spur{height:3px;background:rgb(26 26 26/.14);margin-bottom:clamp(2rem,6vh,4rem)}
+.spur i{display:block;height:100%;background:var(--salbei);transform-origin:0 0}
+
+/* Weinbar */
+.bar{padding-bottom:clamp(6rem,14vw,12rem);overflow:hidden}
+.bar h2{max-width:14ch;margin:clamp(3rem,9vw,8rem) 0 clamp(3rem,7vw,6rem)}
+.bogen{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(1rem,4vw,4rem);align-items:start}
+.bogen figure{overflow:hidden;border-radius:50vw 50vw 0 0;aspect-ratio:3/4;position:relative}
+.bogen figure:nth-child(2){margin-top:38%}
+.bogen img{position:absolute;inset:-9% 0;width:100%;height:118%;object-fit:cover;will-change:transform}
+
+/* Inklusive */
+.drin{padding-bottom:clamp(5rem,12vw,10rem)}
+.drin .raster{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(2.5rem,7vw,7rem);align-items:end;padding-top:clamp(3rem,8vw,7rem)}
+.preis{font:600 clamp(8rem,25vw,22rem)/.95 var(--titel);font-variant-numeric:tabular-nums}
+.preis small{font-size:.42em;font-weight:400;vertical-align:.95em;margin-left:.08em}
+.drin ul{list-style:none;padding:0}
+.drin li{border-top:1px solid rgb(26 26 26/.25);padding:1.1rem 0 1.4rem}
+.drin li:last-child{border-bottom:1px solid rgb(26 26 26/.25)}
+.drin li b{font:500 clamp(2.25rem,5.5vw,5rem)/1.1 var(--titel);text-transform:uppercase;display:block}
+.hinweis{margin-top:1.75rem;max-width:36rem}
+
+/* Dresscode */
+.dress{height:220vh;background:var(--salbei);color:var(--tinte)}
+.dress .buehne{display:flex;flex-direction:column;padding:0 var(--rand)}
+.gala{flex:1;display:grid;place-items:center;font:700 min(47vw,56svh - 12.5rem)/1 var(--titel);letter-spacing:-.01em;
+  background:url(assets/weinbar-1-1500.webp) 50% 60%/cover;-webkit-background-clip:text;background-clip:text;color:transparent;will-change:transform}
+.dress .satz{padding-bottom:clamp(2rem,6vh,4rem);font-size:1.25rem}.dress .satz p{max-width:34rem}
+
+/* Zusage */
+.zusage{padding-bottom:clamp(5rem,10vw,9rem)}
+.zusage .raster{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(2.5rem,7vw,7rem);padding-top:clamp(2.5rem,7vw,6rem)}
+.zusage .links p{margin-top:1.5rem;max-width:28rem}
+form{display:grid;gap:2rem}
+label,legend,.beschr{font-weight:600;font-size:1rem;padding:0}
+input[type=text],input[type=tel],input[type=password]{width:100%;margin-top:.5rem;min-height:3.5rem;padding:.5rem 0;border:0;border-bottom:2px solid rgb(241 237 228/.4);border-radius:0;background:none;color:inherit;font:400 1.375rem var(--text);transition:border-color 200ms ease}
+input:focus{outline:0;border-color:var(--gold)}input::placeholder{color:rgb(241 237 228/.45)}
+[aria-invalid=true]{border-color:#F0A08A!important}
+.hilfe{font-size:.9375rem;opacity:.78;margin-top:.5rem}
+.fehler{color:#F6B5A3;font-size:.9375rem;margin-top:.5rem}.fehler:empty{display:none}
+fieldset{border:0;padding:0;min-width:0}
+.koepfe{display:grid;grid-template-columns:auto 1fr;gap:1.5rem clamp(1.5rem,4vw,3.5rem);align-items:center}
+.regler{display:flex;align-items:center}
+.regler button{width:2.875rem;height:2.875rem;border-radius:99px;border:1.5px solid rgb(241 237 228/.5);background:none;color:inherit;font:400 1.5rem/1 var(--text);cursor:pointer;transition:transform 140ms var(--aus),border-color 200ms ease,opacity 200ms ease}
+.regler button:active{transform:scale(.94)}.regler button:disabled{opacity:.28;cursor:default}
+.regler output{min-width:3.25rem;text-align:center;font:500 1.75rem/1 var(--titel);font-variant-numeric:tabular-nums}
+.alle{display:grid;justify-items:center;gap:1rem}
+.alle .regler{flex-direction:column-reverse;border:1.5px solid rgb(241 237 228/.4);border-radius:99px;padding:.6rem;gap:.6rem}
+.alle .regler output{font-size:4.25rem;min-width:5rem;padding:.3rem 0}
+.kost{display:grid}.kost>div{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:1px solid rgb(241 237 228/.18)}
+.summe{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem;border-top:2px solid var(--gold);padding-top:1.5rem}
+.summe strong{font:500 2.5rem/1.1 var(--titel);display:block;font-variant-numeric:tabular-nums}
+.falle{position:absolute;left:-200vw}
+.danke{text-align:left}.danke h3{font-size:clamp(2.5rem,6vw,5rem);line-height:1.08;margin:1rem 0 1rem}
+.danke .logo-auf{justify-items:start;width:max-content}.danke .l-zeichen{height:11rem}.danke .l-schrift{width:16rem}.danke p+p{margin-top:.75rem}
+[hidden]{display:none!important}
+
+footer{border-top:1px solid rgb(241 237 228/.16);padding:2.5rem var(--rand) 3rem;display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between;align-items:flex-end;font-size:.9375rem}
+footer img{height:8rem;width:auto}
+
+/* Auftauchen: versteckt wird nur, was das Skript noch unterhalb des Bildes findet */
+[data-auf=bereit]{opacity:0;transform:translateY(28px)}
+[data-auf]{transition:opacity 800ms var(--aus),transform 800ms var(--aus);transition-delay:calc(var(--n,0)*70ms)}
+.bogen figure{transition:clip-path 1200ms var(--weg);clip-path:inset(0)}
+.bogen figure[data-auf=bereit]{opacity:1;transform:none;clip-path:inset(0 0 88% 0)}
+
+@media(max-width:760px){
+  .zeit .raster{grid-template-columns:1fr;align-content:center;gap:1.5rem}
+  .uhr{font-size:43vw}
+  .fenster .vor{flex-direction:column;padding:max(5rem,11svh) 0 9svh}.fenster .vor span{font-size:19vw}
+  .bogen{grid-template-columns:1fr 1fr;gap:.9rem}.bogen figure:first-child{grid-column:1/-1}.bogen figure:nth-child(2){margin-top:0}
+  .drin .raster,.zusage .raster{grid-template-columns:1fr;align-items:start}
+  .preis{font-size:46vw}
+  .koepfe{gap:1.25rem}.regler output{min-width:2.5rem}.alle .regler output{min-width:4rem;font-size:3.5rem}
+  .summe .knopf{width:100%}
+  .kopf span+span{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .auftakt .bild img{animation:none!important}.auftakt .bild .b1{opacity:.6}
+  *,*::before,*::after{animation-duration:1ms!important;animation-delay:0ms!important;transition-duration:1ms!important;transition-delay:0ms!important}
+  .fenster,.zeit,.dress{height:auto}.buehne{position:relative;height:auto;min-height:100svh}
+  .zeit .raster{padding:3rem 0}.halt{grid-area:auto}.halte{gap:2.5rem}.uhr,#staub,.fenster .vor{display:none}.zeit .raster{grid-template-columns:1fr}
+}
+.nur-mobil{display:none}@media(max-width:760px){.nur-mobil{display:block}}
+.auftakt .logo-auf{position:relative}
+#zusage:focus{outline:0}
+/* Weiterleiten nach der Zusage */
+.teilen{margin:2rem 0;padding:1.75rem 0;border-top:2px solid var(--gold);border-bottom:1px solid rgb(241 237 228/.18)}
+.teilen h4{font:500 1.75rem/1.2 var(--titel);text-transform:uppercase;letter-spacing:.02em;margin-bottom:.35rem}
+.reihe{display:flex;flex-wrap:wrap;gap:.75rem 1.75rem;align-items:center;margin-top:1.25rem}
+.leise{min-height:2.75rem;padding:0;border:0;background:none;color:inherit;font:500 1rem var(--text);text-decoration:underline;text-underline-offset:.3em;cursor:pointer}
+.teilen .hilfe{overflow-wrap:anywhere}.teilen .hilfe:empty{display:none}
+.aendern{font-size:.9375rem;opacity:.8}
+@media(max-width:760px){.reihe .knopf{width:100%}}
+.danke .l-zeichen{height:7rem}.danke .l-schrift{width:11rem}.danke .logo-auf{gap:.9rem}.danke h3{font-size:clamp(2.25rem,4vw,3.5rem)}.teilen{margin:1.5rem 0;padding:1.25rem 0 1.5rem}
+/* Schritt 2: Fahrt */
+.fahrt{margin-top:2rem;padding-top:1.75rem;border-top:2px solid var(--gold)}.fahrt:focus{outline:0}
+.fahrt h4{font:500 clamp(1.75rem,3vw,2.5rem)/1.15 var(--titel);text-transform:uppercase;letter-spacing:.02em;margin:.35rem 0 .5rem}
+.fahrt h5{font:500 1.5rem/1.2 var(--titel);text-transform:uppercase;letter-spacing:.02em;margin:1.75rem 0 .35rem}
+.fahrtform{gap:1.5rem;margin-top:1.25rem}
+.arten{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.arten label{position:relative;display:block;cursor:pointer;font-weight:400}
+.arten input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.arten span{display:block;height:100%;padding:1rem;border:1.5px solid rgb(241 237 228/.35);font-size:.9375rem;line-height:1.4;transition:border-color 200ms ease,background-color 200ms ease}
+.arten b{display:block;font-size:1.0625rem}
+.arten input:checked+span{border-color:var(--gold);background:rgb(217 181 106/.14)}
+.arten input:focus-visible+span{outline:2px solid var(--gold);outline-offset:3px}
+.wege{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 2rem}
+.haken{display:flex;gap:.75rem;align-items:flex-start;cursor:pointer;font-weight:400;min-height:2.25rem}
+.haken input{flex:none;width:1.4rem;height:1.4rem;margin:.1rem 0 0;accent-color:var(--gold)}
+.felder{display:grid;gap:1rem;margin-top:.5rem}.felder label,.sitze label{font-size:.9375rem}
+.fahrt select{display:block;width:100%;min-height:3rem;margin-top:.35rem;padding:.25rem .75rem;border:1.5px solid rgb(241 237 228/.4);border-radius:0;background:var(--nacht-2);color:var(--papier);font:400 1rem var(--text)}
+.sitze select{width:6rem}
+.meine{margin-top:1rem;padding:1.1rem 1.25rem;background:var(--nacht-2)}
+.kopfzeile{font-weight:400}.meine .kopfzeile{font-weight:600}.weg{font-size:.9375rem;opacity:.88}.danke .weg{margin-top:.2rem}
+.treffer{list-style:none;padding:0;margin:.75rem 0}.treffer li{padding:1rem 0;border-top:1px solid rgb(241 237 228/.2)}
+.treffer .kopfzeile b{font-size:1.125rem}a.leise{display:inline-flex;align-items:center}
+@media(max-width:760px){.arten,.wege{grid-template-columns:1fr}}
+.danke:focus,.danke:focus-visible{outline:0}
+/* Dresscode: zwei Kleiderstangen */
+.stange{position:relative;flex:none;margin:0 calc(var(--rand)*-1);overflow:hidden;--hoehe:22svh}
+.stange[data-seite="h"]{margin-top:0}.stange[data-seite="d"]{margin-bottom:clamp(.6rem,2svh,1.25rem)}
+.dress .gala{min-height:0;position:relative;top:-.06em}.dress .satz{padding-bottom:clamp(1rem,3svh,2rem)}.dress .satz p{max-width:none;text-wrap:balance}
+@media(max-width:760px){.stange{--hoehe:21.5svh}.dress .satz{font-size:1.0625rem;line-height:1.45}}
+.stange::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--tinte)}
+.kleider{display:flex;justify-content:space-evenly;gap:1.25rem;width:max-content;min-width:100%;padding:0 var(--rand);will-change:transform}
+.kleider img{flex:none;height:var(--hoehe);width:auto;transform-origin:50% 1.5%}
+@media(prefers-reduced-motion:reduce){.stange{overflow-x:auto}}
+/* Schmale Handys: Personenwahl über die Ernährung setzen, damit nichts übersteht */
+@media(max-width:389px){.koepfe{grid-template-columns:minmax(0,1fr)}.alle{justify-items:start}.alle .regler{flex-direction:row;padding:.4rem .6rem}.alle .regler output{font-size:2.75rem;min-width:4.5rem}}

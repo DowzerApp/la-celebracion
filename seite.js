@@ -1,0 +1,275 @@
+(() => {
+  "use strict";
+  const $ = (s, w = document) => w.querySelector(s), $$ = (s, w = document) => [...w.querySelectorAll(s)];
+  const PREIS = 99, MAX = 12, FRIST = Date.parse("2026-12-24T00:00:00+01:00");
+  const reduziert = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Der Auftakt startet erst, wenn die Seite wirklich zu sehen ist */
+  if (document.hidden) {
+    const html = document.documentElement; html.classList.add("warten");
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) html.classList.remove("warten"); });
+  }
+
+  /* Sprache: Deutsch steht im HTML, Englisch hier */
+  const ION = '<span class="ion">IóN</span>';
+  const EN = {
+    titel: "Pre-New Year’s Eve Gala", wann: "Wednesday, 30 December 2026, from 5 pm<br>Terra IóN winery, Andratx", knopf: "I’ll be there",
+    vor1: "One day", vor2: "early", nachT: "We’re celebrating a day early",
+    nachP: "New Year’s Eve is on the 31st. We’re raising our glasses on the 30th, with you, good food and music at the Terra IóN winery.",
+    k1: "The evening", datum: "30 December 2026", z1: "5 pm", z1T: "Aperitivos at the wine truck", z1P: "Arrive, raise a glass, say hello to everyone. This is where the evening starts.",
+    z2: "8 pm", z2T: "Dinner", z2P: "The buffet opens, with vegetarian, pescatarian and vegan dishes too.",
+    k2: "The place", barT: "A vault, a bar, plenty of wine", k3: "The ticket", pp: "per person", i1: "Buffet", i2: "Drinks", i3: "Music",
+    zahlung: "All included in the price. After you reply, we’ll message you on WhatsApp with how to pay. Your place is confirmed once your payment arrives.",
+    k4: "Dress code", dressP: "Bring out your very best: evening gown or cocktail dress, suit, black tie or chinos with a shirt. Nothing is too much on this night.",
+    dressH: "Ideas for men: suits in blue, grey and sand, black tie, a burgundy dinner jacket, chinos with a shirt.", dressD: "Ideas for women: evening gowns in gold, burgundy and midnight blue, a cocktail dress, a wrap dress, an ivory trouser suit.",
+    k5: "Your reply", bis: "by 23 December", zusT: "Are you in?", zusP: "Tell us by Wednesday, 23 December, who’s coming and who eats what. You’ll get everything else on WhatsApp.",
+    fName: "Your name", fPers: "Guests", fDavon: "Of these", veg: "vegetarian", pesc: "pescatarian", vegan: "vegan", fTel: "Your WhatsApp number",
+    telH: "Include the country code. We only use your details to plan this gala.", senden: "Confirm my place",
+    zuT: "Replies are closed", zuP: "The deadline was 23 December. Please contact your hosts directly.", gast: "A private invitation from Annika, Lisa, Domenic and Moritz", fuss: "Venue: Terra IóN winery, Carretera Capdellà, 07150 Andratx, Mallorca",
+    alt1: "Green velvet sofa and floor lamp in front of the bar, with a draped curtain above", alt2: "Stone vault of the wine bar with patterned armchairs, the counter and a view of the barrels",
+    alt3: "The Terra IóN wine bar: a large round wooden shelf with five lit wine bottles behind draped fabric", alt4: "View through open curtains to the lit wine bar",
+  };
+  const DE = {};
+  $$("[data-t]").forEach((e) => (DE[e.dataset.t] = e.innerHTML));
+  $$("[data-alt]").forEach((e) => (DE[e.dataset.alt] = e.alt));
+  const W = {
+    de: { rest: (n) => (n === 0 ? "Alle Personen sind zugeordnet." : n === 1 ? "1 Person isst alles." : `${n} Personen essen alles.`), summe: (n) => `${n} × ${PREIS} €, Zahlung nach der Zusage`,
+      weniger: "weniger", mehr: "mehr", eName: "Bitte gib deinen Namen ein.", eTel: "Bitte gib die Nummer mit Ländervorwahl ein, zum Beispiel +49 170 1234567.",
+      eNetz: "Deine Zusage ist nicht angekommen. Prüfe deine Verbindung und versuch es noch einmal.", eAus: "Die Zusage ist noch nicht freigeschaltet. Bitte melde dich direkt bei deinen Gastgebern.", laeuft: "Wird gesendet …", titel: "CELEBRACIóN · Vor-Silvester Gala",
+      danke: (n, p) => [`Wir freuen uns auf dich, ${n}`, p === 1 ? "Deine Zusage für 1 Person ist da." : `Deine Zusage für ${p} Personen ist da.`, "Wir melden uns per WhatsApp mit den Zahlungsinfos und allem Weiteren. Dein Platz ist fest, sobald die Zahlung da ist.", "Auf diesem Gerät findest du hier jederzeit deinen Stand und neue Mitfahrgelegenheiten.", "Zusage ändern"],
+      bezahlt: "Deine Zahlung ist da, dein Platz ist fest.", teilT: "Wen bringst du noch mit?", teilP: "Leite die Einladung an Freunde und Familie weiter. Jeder sagt selbst zu.", teilK: "Einladung weiterleiten", kopie: "Link kopieren", kopiert: "Link kopiert", kopieF: "Kopieren ging nicht. Hier ist der Link:",
+      teilText: "Kommst du mit zur Vor-Silvester Gala? 30. Dezember, ab 17 Uhr, Weingut Terra IóN in Andratx. Hier kannst du zusagen:" },
+    en: { rest: (n) => (n === 0 ? "Everyone is accounted for." : n === 1 ? "1 guest eats everything." : `${n} guests eat everything.`), summe: (n) => `${n} × €${PREIS}, payable after you reply`,
+      weniger: "fewer", mehr: "more", eName: "Please enter your name.", eTel: "Please enter the number with its country code, for example +44 7700 900123.",
+      eNetz: "Your reply didn’t reach us. Check your connection and try again.", eAus: "Replies aren’t open yet. Please contact your hosts directly.", laeuft: "Sending …", titel: "CELEBRACIóN · Pre-New Year’s Eve Gala",
+      danke: (n, p) => [`We look forward to seeing you, ${n}`, p === 1 ? "We have your reply for 1 guest." : `We have your reply for ${p} guests.`, "We’ll message you on WhatsApp with payment details and everything else. Your place is confirmed once your payment arrives.", "Come back on this device any time to see your details and new ride matches.", "Change my reply"],
+      bezahlt: "We’ve received your payment and your place is confirmed.", teilT: "Who else should come?", teilP: "Pass the invitation on to friends and family. Everyone replies for themselves.", teilK: "Pass on the invitation", kopie: "Copy link", kopiert: "Link copied", kopieF: "Copying didn’t work. Here’s the link:",
+      teilText: "Coming to the Pre-New Year’s Eve Gala? 30 December, from 5 pm, Terra IóN winery in Andratx. You can reply here:" },
+  };
+  let lang = "de";
+  const stand = { personen: 1, vegetarisch: 0, pescetarisch: 0, vegan: 0 }, KOST = ["vegetarisch", "pescetarisch", "vegan"];
+  let fertig = null;
+  const von = (new URLSearchParams(location.search).get("von") || "").replace(/[^0-9a-f]/g, "").slice(0, 10);
+
+  function sprache(l) {
+    lang = l;
+    const T = l === "en" ? EN : DE;
+    document.documentElement.lang = l; document.title = W[l].titel;
+    $$("[data-t]").forEach((e) => (e.innerHTML = (T[e.dataset.t] ?? "").replace(/<span class="ion">IóN<\/span>|IóN/g, ION)));
+    $$("[data-alt]").forEach((e) => (e.alt = T[e.dataset.alt]));
+    $$("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+    $$(".fehler").forEach((e) => (e.textContent = "")); $$("[aria-invalid]").forEach((e) => e.removeAttribute("aria-invalid"));
+    zeigen(); if (fertig) danke();
+    try { localStorage.setItem("gala-sprache", l); } catch {}
+  }
+
+  /* Personen und Ernährung: die drei Angaben bleiben zusammen immer höchstens so hoch wie die Personenzahl */
+  const belegt = () => KOST.reduce((s, k) => s + stand[k], 0);
+  function zeigen() {
+    $$(".regler").forEach((r) => {
+      const f = r.dataset.feld, [minus, plus] = $$("button", r), name = $("#l-" + f).textContent;
+      $("output", r).textContent = stand[f];
+      minus.disabled = f === "personen" ? stand.personen <= Math.max(1, belegt()) : stand[f] <= 0;
+      plus.disabled = f === "personen" ? stand.personen >= MAX : belegt() >= stand.personen;
+      minus.setAttribute("aria-label", `${name}: ${W[lang].weniger}`); plus.setAttribute("aria-label", `${name}: ${W[lang].mehr}`);
+    });
+    $("#rest").textContent = W[lang].rest(stand.personen - belegt());
+    $("#summe").textContent = lang === "en" ? `€${stand.personen * PREIS}` : `${stand.personen * PREIS} €`;
+    $("#summe-t").textContent = W[lang].summe(stand.personen);
+  }
+  $$(".regler button").forEach((b) => b.addEventListener("click", () => { stand[b.closest(".regler").dataset.feld] += Number(b.dataset.d); zeigen(); }));
+
+  function nummer(roh) {
+    let t = roh.replace(/\(0\)/g, "").replace(/[^\d+]/g, "").replace(/^00/, "+").replace(/^\+(49|43|41|44)0+/, "+$1");
+    return /^\+[1-9]\d{7,14}$/.test(t) ? t : null;
+  }
+  function melden(id, text) {
+    $(`#${id}-f`).textContent = text;
+    text ? $("#" + id).setAttribute("aria-invalid", "true") : $("#" + id).removeAttribute("aria-invalid");
+  }
+  ["name", "telefon"].forEach((id) => $("#" + id).addEventListener("input", () => melden(id, "")));
+
+  /* Weiterleiten: am Handy das Teilen-Menü des Geräts, sonst WhatsApp. Im Link steckt nur ein Zufallscode. */
+  function teilen(box) {
+    const T = W[lang], link = location.origin + location.pathname.replace(/index\.html$/, "") + (fertig.code ? `?von=${fertig.code}` : "");
+    const wa = "https://wa.me/?text=" + encodeURIComponent(`${T.teilText} ${link}`);
+    const feld = document.createElement("div"); feld.className = "teilen";
+    const neu = (t, x, kl) => { const e = document.createElement(t); e.textContent = x; if (kl) e.className = kl; return e; };
+    const a = neu("a", T.teilK, "knopf"), k = neu("button", T.kopie, "leise"), m = neu("p", "", "hilfe"), reihe = neu("div", "", "reihe");
+    a.href = wa; a.target = "_blank"; a.rel = "noopener"; a.id = "teilen"; k.type = "button"; k.id = "kopieren"; m.setAttribute("role", "status");
+    a.addEventListener("click", (e) => {
+      if (!navigator.share || !matchMedia("(pointer: coarse)").matches) return;
+      e.preventDefault();
+      navigator.share({ title: T.titel, text: T.teilText, url: link }).catch((f) => { if (f.name !== "AbortError") location.href = wa; });
+    });
+    k.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(link); m.textContent = T.kopiert; } catch { m.textContent = `${T.kopieF} ${link}`; }
+    });
+    reihe.append(a, k); feld.append(neu("h4", T.teilT), neu("p", T.teilP), reihe, m); box.append(feld);
+  }
+
+  /* Aufruf der Datenbankfunktionen */
+  async function rpc(name, inhalt) {
+    const G = window.GALA, r = await fetch(`${G.url}/rest/v1/rpc/${name}`, { method: "POST", headers: { "Content-Type": "application/json", apikey: G.key }, body: JSON.stringify(inhalt) });
+    const t = await r.text();
+    if (!r.ok) throw new Error(t);
+    return t ? JSON.parse(t) : null;
+  }
+  /* Der persönliche Schlüssel bleibt auf diesem Gerät. Damit sieht der Gast später neue Mitfahrer und kann seine Zusage ändern. */
+  const merken = (k) => { try { k ? localStorage.setItem("gala-schluessel", k) : localStorage.removeItem("gala-schluessel"); } catch {} };
+  let schluessel = "";
+  function fuellen(d) {
+    $("#name").value = d.name; $("#telefon").value = d.telefon;
+    ["personen", ...KOST].forEach((k) => (stand[k] = d[k])); zeigen();
+  }
+  function bestaetigt() { danke(); $("#formular").hidden = true; $("#zu").hidden = true; $("#danke").hidden = false; }
+
+  function danke() {
+    const [h, a, b, c, k] = W[lang].danke(fertig.name.split(" ")[0], fertig.personen), box = $("#danke");
+    box.replaceChildren();
+    const logo = $(".auftakt .logo-auf").cloneNode(true); box.append(logo);
+    const el = (t, x) => { const e = document.createElement(t); e.textContent = x; box.append(e); return e; };
+    el("h3", h); el("p", a); el("p", fertig.bezahlt ? W[lang].bezahlt : b);
+    const fb = document.createElement("section"); fb.className = "fahrt"; fb.tabIndex = -1; box.append(fb);
+    window.GalaFahrt.zeichnen(fb, { lang, rpc, schluessel, daten: fertig });
+    teilen(box);
+    if (Date.now() >= FRIST) return;
+    el("p", c).className = "aendern";
+    const kn = el("button", k); kn.type = "button"; kn.className = "leise";
+    kn.onclick = () => { fertig = null; window.GalaFahrt.zuruecksetzen(); box.hidden = true; $("#formular").hidden = false; $("#name").focus(); };
+  }
+
+  $("#formular").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = $("#name").value.trim().replace(/\s+/g, " "), telefon = nummer($("#telefon").value), knopf = $("#senden");
+    melden("name", name.length < 2 ? W[lang].eName : ""); melden("telefon", telefon ? "" : W[lang].eTel); $("#form-f").textContent = "";
+    if (name.length < 2) return $("#name").focus();
+    if (!telefon) return $("#telefon").focus();
+    const G = window.GALA;
+    if (!G.url) return void ($("#form-f").textContent = W[lang].eAus);
+    knopf.disabled = true; const vorher = knopf.innerHTML; knopf.textContent = W[lang].laeuft;
+    try {
+      const r = await rpc("gala_zusagen", { p_name: name, p_telefon: telefon, p_personen: stand.personen, p_vegetarisch: stand.vegetarisch, p_pescetarisch: stand.pescetarisch, p_vegan: stand.vegan, p_sprache: lang, p_website: $("#website").value, p_von: von, p_schluessel: schluessel });
+      schluessel = r?.schluessel || ""; merken(schluessel);
+      const ganz = schluessel ? await rpc("gala_meine", { p_schluessel: schluessel }).catch(() => null) : null;
+      fertig = ganz || { name, personen: stand.personen, code: r?.code, treffer: [] }; bestaetigt();
+      $("#danke").focus({ preventScroll: true });
+      $("#zusage").scrollIntoView({ behavior: reduziert ? "auto" : "smooth" });
+    } catch { $("#form-f").textContent = W[lang].eNetz; }
+    finally { knopf.disabled = false; knopf.innerHTML = vorher; }
+  });
+  if (Date.now() >= FRIST) { $("#formular").hidden = true; $("#zu").hidden = false; }
+
+  /* Wer schon zugesagt hat, sieht beim nächsten Besuch seinen Stand. #ich=… ist der persönliche Link aus der Gästeliste. */
+  (async () => {
+    const ich = /^#ich=([0-9a-f]{32})$/.exec(location.hash)?.[1];
+    if (ich) history.replaceState(null, "", location.pathname + location.search);
+    let k = ich; try { k ||= localStorage.getItem("gala-schluessel"); } catch {}
+    if (!k || !window.GALA.url) return;
+    try {
+      const d = await rpc("gala_meine", { p_schluessel: k });
+      if (!d) return void (ich || merken(""));
+      schluessel = k; merken(k); fertig = d; fuellen(d); bestaetigt();
+      if (ich) $("#zusage").scrollIntoView({ behavior: "instant" });
+    } catch {}
+  })();
+
+  $$("[data-lang]").forEach((b) => b.addEventListener("click", () => sprache(b.dataset.lang)));
+  let start = new URLSearchParams(location.search).get("lang");
+  try { start ||= localStorage.getItem("gala-sprache"); } catch {}
+  sprache((start || navigator.language || "de").startsWith("de") ? "de" : "en");
+
+  if (reduziert) return;
+
+  /* Scroll: eine Schleife für alle Szenen, Werte direkt am Element */
+  const kl = (v) => Math.min(1, Math.max(0, v)), zw = (p, a, b) => kl((p - a) / (b - a)), gl = (t) => t * t * (3 - 2 * t);
+  const bild = $(".auftakt .bild"), scheibe = $(".scheibe"), sBild = $("img", scheibe), [v1, v2] = $$(".vor span"), vor = $(".vor"), nach = $(".nach");
+  const uhr = $(".uhr"), [h1, h2] = $$(".halt"), spur = $(".spur i"), gala = $(".gala"), stangen = $$(".stange"), zug = $$("[data-zug]"), szenen = Object.fromEntries($$("[data-szene]").map((s) => [s.dataset.szene, s]));
+  function malen() {
+    const H = innerHeight, B = innerWidth;
+    const lauf = (s) => { const r = s.getBoundingClientRect(); return r.bottom < -H || r.top > H * 1.2 ? null : kl(-r.top / (r.height - H)); };
+    if (scrollY < H * 1.2) bild.style.transform = `translateY(${(scrollY * 0.05).toFixed(1)}px)`;
+    let p = lauf(szenen.fenster);
+    if (p !== null) {
+      const t = gl(zw(p, 0.04, 0.62)), mob = B <= 760, fb = mob ? B * 0.56 : Math.min(B * 0.27, H * 0.44), fh = Math.min(fb * 1.85, H * (mob ? 0.5 : 0.8));
+      scheibe.style.clipPath = `inset(${((H - fh) / 2 * (1 - t)).toFixed(1)}px ${((B - fb) / 2 * (1 - t)).toFixed(1)}px round ${(fb / 2 * (1 - t)).toFixed(1)}px)`;
+      sBild.style.transform = `translateX(${(mob ? 0 : 7 * (1 - t)).toFixed(2)}%) scale(${(1.18 - 0.18 * t).toFixed(4)})`;
+      v1.style.transform = `translateX(${(-t * 30).toFixed(1)}vw)`; v2.style.transform = `translateX(${(t * 30).toFixed(1)}vw)`; vor.style.opacity = 1 - zw(t, 0.25, 0.7);
+      const n = gl(zw(p, 0.58, 0.78)); nach.style.opacity = n; nach.style.transform = `translateY(${((1 - n) * 40).toFixed(1)}px)`;
+    }
+    p = lauf(szenen.zeit);
+    if (p !== null) {
+      const t = gl(zw(p, 0.22, 0.74)), min = 1020 + Math.round((t * 180) / 5) * 5, txt = `${Math.floor(min / 60)}:${String(min % 60).padStart(2, "0")}`;
+      if (uhr.textContent !== txt) uhr.textContent = txt;
+      const a = gl(zw(p, 0.34, 0.46)), b = gl(zw(p, 0.5, 0.64));
+      h1.style.opacity = 1 - a; h1.style.transform = `translateY(${(-a * 50).toFixed(1)}px)`;
+      h2.style.opacity = b; h2.style.transform = `translateY(${((1 - b) * 50).toFixed(1)}px)`;
+      spur.style.transform = `scaleX(${t.toFixed(4)})`;
+    }
+    p = lauf(szenen.dress);
+    if (p !== null) { gala.style.backgroundPosition = `50% ${(20 + p * 60).toFixed(1)}%`; gala.style.transform = `scale(${(0.86 + 0.14 * gl(kl(p * 1.3))).toFixed(4)})`;
+      // Herren gleiten nach links, Damen nach rechts. Passt die Reihe nicht ins Bild, fährt sie einmal ganz durch.
+      if (!reduziert) stangen.forEach((s, i) => {
+        const k = s.lastElementChild, zuviel = Math.max(0, k.scrollWidth - s.clientWidth), t = i ? 1 - p : p, rand = zuviel ? 0 : 40;
+        k.style.transform = `translateX(${(rand - t * (zuviel + 2 * rand)).toFixed(1)}px)`;
+        [...k.children].forEach((b, j) => (b.style.transform = `rotate(${(Math.sin(p * 9 + j * 1.3) * 1.6).toFixed(2)}deg)`));
+      }); }
+    zug.forEach((z) => { const r = z.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < H) z.style.transform = `translateY(${(((r.top + r.height / 2 - H / 2) / H) * -4.5 * Number(z.dataset.zug)).toFixed(2)}%)`; });
+  }
+  let offen = false;
+  const anfragen = () => { if (!offen) { offen = true; requestAnimationFrame(() => { offen = false; malen(); }); } };
+  addEventListener("scroll", anfragen, { passive: true }); addEventListener("resize", anfragen); malen();
+
+  /* "Ich bin dabei": eine ruhige Fahrt durch die ganze Seite bis zum Formular.
+     Wer selbst scrollt, tippt oder eine Taste drückt, übernimmt. */
+  const FAHRT = 6500, RAMPE = 0.16;
+  // Sanft anfahren, gleichmäßig durch die Seite, sanft ankommen
+  const weg = (t) => {
+    const v = 1 / (1 - RAMPE);
+    if (t < RAMPE) return (v * t * t) / (2 * RAMPE);
+    if (t > 1 - RAMPE) return 1 - (v * (1 - t) ** 2) / (2 * RAMPE);
+    return v * (t - RAMPE / 2);
+  };
+  const ziel = $("#zusage"), stopper = ["wheel", "touchstart", "pointerdown", "keydown"];
+  let faehrt = false;
+  const halt = () => { faehrt = false; stopper.forEach((n) => removeEventListener(n, halt)); };
+  $('a[href="#zusage"]').addEventListener("click", (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    if (faehrt) return;
+    faehrt = true;
+    const von = scrollY, t0 = performance.now();
+    stopper.forEach((n) => addEventListener(n, halt, { passive: true }));
+    const schritt = (jetzt) => {
+      if (!faehrt) return;
+      const t = kl((jetzt - t0) / FAHRT), bis = ziel.getBoundingClientRect().top + scrollY;
+      scrollTo({ top: von + (bis - von) * weg(t), behavior: "instant" });
+      if (t < 1) return void requestAnimationFrame(schritt);
+      halt();
+      ziel.focus({ preventScroll: true });
+    };
+    requestAnimationFrame(schritt);
+  });
+  // Bilder vorab laden, damit die Fahrt keine Lücken zeigt
+  addEventListener("load", () => $$('img[loading="lazy"]').forEach((i) => (i.loading = "eager")));
+
+  /* Auftauchen */
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.dataset.auf = "da"; io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  $$("[data-auf]").forEach((e) => { if (e.getBoundingClientRect().top > innerHeight * 0.9) { e.dataset.auf = "bereit"; io.observe(e); } });
+
+  /* Preis zählt einmal hoch */
+  const z = $("[data-zaehl]");
+  new IntersectionObserver(([e], o) => {
+    if (!e.isIntersecting) return; o.disconnect(); const t0 = performance.now();
+    const tick = (t) => { const k = kl((t - t0) / 1400); z.textContent = Math.round(99 * (1 - (1 - k) ** 4)); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+  }, { threshold: 0.5 }).observe(z);
+
+  /* Goldstaub im Auftakt, ruht außerhalb des Bildes */
+  const c = $("#staub"), x = c.getContext("2d"); let an = false, fl = [], letzte = 0;
+  const mass = () => { const d = Math.min(devicePixelRatio, 2); c.width = c.clientWidth * d; c.height = c.clientHeight * d; x.setTransform(d, 0, 0, d, 0, 0);
+    fl = Array.from({ length: Math.min(90, c.clientWidth / 11) }, () => ({ x: Math.random() * c.clientWidth, y: Math.random() * c.clientHeight, r: 0.5 + Math.random() * 1.7, v: 5 + Math.random() * 16, f: Math.random() * 6.3 })); };
+  const tanz = (t) => { if (!an) return; const dt = Math.min(0.05, (t - letzte) / 1000), w = c.clientWidth, h = c.clientHeight; letzte = t; x.clearRect(0, 0, w, h); x.fillStyle = "#E8CB8B";
+    for (const s of fl) { s.y -= s.v * dt; s.x += Math.sin(t / 1800 + s.f) * 7 * dt; if (s.y < -4) { s.y = h + 4; s.x = Math.random() * w; } x.globalAlpha = 0.15 + 0.6 * (0.5 + 0.5 * Math.sin(t / 700 + s.f)) ** 3; x.beginPath(); x.arc(s.x, s.y, s.r, 0, 6.3); x.fill(); } requestAnimationFrame(tanz); };
+  let br = innerWidth; mass(); addEventListener("resize", () => { if (innerWidth !== br) { br = innerWidth; mass(); } });
+  new IntersectionObserver(([e]) => { const war = an; an = e.isIntersecting; if (an && !war) { letzte = performance.now(); requestAnimationFrame(tanz); } }).observe(c);
+})();
