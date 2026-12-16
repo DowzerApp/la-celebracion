@@ -175,7 +175,7 @@ footer img{height:8rem;width:auto}
   .zeit .raster{padding:3rem 0}.halt{grid-area:auto}.halte{gap:2.5rem}.uhr,#staub,.fenster .vor{display:none}.zeit .raster{grid-template-columns:1fr}
 }
 .nur-mobil{display:none}@media(max-width:760px){.nur-mobil{display:block}}
-.auftakt .logo-auf{position:relative}
+.auftakt .logo-auf{position:relative;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 #zusage:focus{outline:0}
 /* Weiterleiten nach der Zusage */
 .teilen{margin:2rem 0;padding:1.75rem 0;border-top:2px solid var(--gold);border-bottom:1px solid rgb(241 237 228/.18)}

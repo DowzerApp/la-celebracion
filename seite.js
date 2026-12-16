@@ -183,6 +183,13 @@
 
   /* Scroll: eine Schleife für alle Szenen, Werte direkt am Element */
   const kl = (v) => Math.min(1, Math.max(0, v)), zw = (p, a, b) => kl((p - a) / (b - a)), gl = (t) => t * t * (3 - 2 * t);
+  // Für die Gastgeber: fünfmal kurz hintereinander aufs Logo tippen öffnet die Gästeliste (dort gilt das Kennwort)
+  let tipps = 0, ruhe;
+  $(".auftakt .logo-auf").addEventListener("click", () => {
+    clearTimeout(ruhe); ruhe = setTimeout(() => (tipps = 0), 1200);
+    if (++tipps === 5) { tipps = 0; location.href = "gaeste.html"; }
+  });
+
   const bild = $(".auftakt .bild"), scheibe = $(".scheibe"), sBild = $("img", scheibe), [v1, v2] = $$(".vor span"), vor = $(".vor"), nach = $(".nach");
   const uhr = $(".uhr"), [h1, h2] = $$(".halt"), spur = $(".spur i"), gala = $(".gala"), stangen = $$(".stange"), zug = $$("[data-zug]"), szenen = Object.fromEntries($$("[data-szene]").map((s) => [s.dataset.szene, s]));
   function malen() {
