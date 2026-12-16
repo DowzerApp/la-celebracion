@@ -16,8 +16,10 @@
     titel: "Pre-New Year’s Eve Gala", wann: "Wednesday, 30 December 2026, from 5 pm<br>Terra IóN winery, Andratx", knopf: "I’ll be there",
     vor1: "One day", vor2: "early", nachT: "We’re celebrating a day early",
     nachP: "New Year’s Eve is on the 31st. We’re raising our glasses on the 30th, with you, good food and music at the Terra IóN winery.",
-    k1: "The evening", datum: "30 December 2026", z1: "5 pm", z1T: "Aperitivos at the wine truck", z1P: "Arrive, raise a glass, say hello to everyone. This is where the evening starts.",
-    z2: "8 pm", z2T: "Dinner", z2P: "The buffet opens, with vegetarian and pescatarian dishes too.",
+    k1: "The evening", datum: "30 December 2026", z1: "5 pm", z1T: "Welcome", z1P: "Arrive, raise a glass, say hello to everyone. Aperitivos are at the wine truck.",
+    z2: "6 to 8 pm", z2T: "Meet, Drink &amp; Talk", z2P: "Meet new people, catch up with old friends, glass of wine in hand.",
+    z3: "8 to 9 pm", z3T: "Dinner", z3P: "The buffet opens, with vegetarian and pescatarian dishes too.",
+    z4: "9 pm to 1 am", z4T: "Celebrate, Dance, Drink, Enjoy", z4P: "Music on, glasses full. We’re celebrating and dancing until 1 am.",
     k2: "The place", barT: "A vault, a bar, plenty of wine", k3: "The ticket", pp: "per person", i1: "Buffet", i2: "Drinks", i3: "Live music",
     zahlung: "All included in the price. After you reply, we’ll message you on WhatsApp with how to pay. Your place is confirmed once your payment arrives.",
     k6: "The menu", k6b: "All included in the price", bT: "The buffet", gT: "Drinks and music", b1: "Two kinds of bread", b1p: "with a Mediterranean dip", b2: "Marinated pink tomatoes", b2p: "with burrata and basil", b3: "Caesar salad", b3p: "with fried prawns", b4: "Mediterranean lasagne", b4p: "vegetarian", b5: "Roast beef", b5p: "cooked whole, with potato gratin and béarnaise sauce", b6: "Dessert", b6p: "our take on a Snickers, served in a glass", g1: "Vino Blanco", g1p: "InspiracIóN, the white wine from Terra IóN", g2: "Vino Tinto", g2p: "RebelIóN, the red wine from Terra IóN", g3: "Beer", g3p: "home-brewed", g4: "Water and lemonades", g5: "Live music", g5p: "Line-up to be announced.",
@@ -195,7 +197,8 @@
   /* Scroll: eine Schleife für alle Szenen, Werte direkt am Element */
   const kl = (v) => Math.min(1, Math.max(0, v)), zw = (p, a, b) => kl((p - a) / (b - a)), gl = (t) => t * t * (3 - 2 * t);
   const bild = $(".auftakt .bild"), scheibe = $(".scheibe"), sBild = $("img", scheibe), [v1, v2] = $$(".vor span"), vor = $(".vor"), nach = $(".nach");
-  const uhr = $(".uhr"), [h1, h2] = $$(".halt"), spur = $(".spur i"), gala = $(".gala"), stangen = $$(".stange"), zug = $$("[data-zug]"), bogen = $(".bogen"), [b1, b2] = $$(".blatt"), bilder = $$(".bogen figure"), szenen = Object.fromEntries($$("[data-szene]").map((s) => [s.dataset.szene, s]));
+  const uhr = $(".uhr"), halte = $$(".halt"), spur = $(".spur i"), gala = $(".gala"), stangen = $$(".stange"), zug = $$("[data-zug]"), bogen = $(".bogen"), [b1, b2] = $$(".blatt"), bilder = $$(".bogen figure"), szenen = Object.fromEntries($$("[data-szene]").map((s) => [s.dataset.szene, s]));
+  const UHR = [17, 18, 20, 21].map((h) => h * 60);
   function malen() {
     const H = innerHeight, B = innerWidth;
     const lauf = (s) => { const r = s.getBoundingClientRect(); return r.bottom < -H || r.top > H * 1.2 ? null : kl(-r.top / (r.height - H)); };
@@ -209,13 +212,14 @@
       const n = gl(zw(p, 0.58, 0.78)); nach.style.opacity = n; nach.style.transform = `translateY(${((1 - n) * 40).toFixed(1)}px)`;
     }
     p = lauf(szenen.zeit);
-    if (p !== null) {
-      const t = gl(zw(p, 0.22, 0.74)), min = 1020 + Math.round((t * 180) / 5) * 5, txt = `${Math.floor(min / 60)}:${String(min % 60).padStart(2, "0")}`;
+    if (H < 500) halte.forEach((h) => (h.style.cssText = ""));
+    else if (p !== null) {
+      // Vier Stationen. Dazwischen läuft die Uhr, an jeder Station steht sie still.
+      const x = p * (UHR.length - 1), i = Math.min(UHR.length - 2, Math.floor(x)), v = i + gl(zw(x - i, 0.2, 0.8));
+      const min = Math.round((UHR[i] + (UHR[i + 1] - UHR[i]) * (v - i)) / 5) * 5, txt = `${Math.floor(min / 60)}:${String(min % 60).padStart(2, "0")}`;
       if (uhr.textContent !== txt) uhr.textContent = txt;
-      const a = gl(zw(p, 0.34, 0.46)), b = gl(zw(p, 0.5, 0.64));
-      h1.style.opacity = 1 - a; h1.style.transform = `translateY(${(-a * 50).toFixed(1)}px)`;
-      h2.style.opacity = b; h2.style.transform = `translateY(${((1 - b) * 50).toFixed(1)}px)`;
-      spur.style.transform = `scaleX(${t.toFixed(4)})`;
+      halte.forEach((h, j) => { const d = v - j; h.style.opacity = kl(1 - Math.abs(d) * 2.2); h.style.transform = `translateY(${(Math.max(-1, Math.min(1, -d)) * 50).toFixed(1)}px)`; });
+      spur.style.transform = `scaleX(${(v / (UHR.length - 1)).toFixed(4)})`;
     }
     p = lauf(szenen.ort);
     if (H < 500) { bogen.style.transform = ""; bilder.forEach((f) => (f.style.clipPath = "")); }
@@ -263,6 +267,8 @@
   const rasten = [];
   const raste = (s, klasse) => { const i = document.createElement("i"); i.className = klasse; s.append(i); rasten.push(i); };
   $$(".szene").forEach((s) => { raste(s, "rast"); if (!s.matches(".drin")) raste(s, "rast ende"); });
+  // Der Abend hat zwei Stationen mehr als die anderen Abschnitte
+  [1, 2].forEach((n) => { raste(szenen.zeit, "rast"); rasten.at(-1).style.top = `calc((100% - 100svh) * ${n} / 3)`; });
   const zielOben = () => ziel.getBoundingClientRect().top + scrollY;
   const stationen = () => [...rasten.map((m) => { const r = m.getBoundingClientRect(); return scrollY + (m.className === "rast" ? r.top : r.bottom - innerHeight); }), 0, zielOben()];
   let ruheRast, finger = false;
