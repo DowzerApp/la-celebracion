@@ -18,8 +18,9 @@
     nachP: "New Year’s Eve is on the 31st. We’re raising our glasses on the 30th, with you, good food and music at the Terra IóN winery.",
     k1: "The evening", datum: "30 December 2026", z1: "5 pm", z1T: "Aperitivos at the wine truck", z1P: "Arrive, raise a glass, say hello to everyone. This is where the evening starts.",
     z2: "8 pm", z2T: "Dinner", z2P: "The buffet opens, with vegetarian, pescatarian and vegan dishes too.",
-    k2: "The place", barT: "A vault, a bar, plenty of wine", k3: "The ticket", pp: "per person", i1: "Buffet", i2: "Drinks", i3: "Music",
+    k2: "The place", barT: "A vault, a bar, plenty of wine", k3: "The ticket", pp: "per person", i1: "Buffet", i2: "Drinks", i3: "Live music",
     zahlung: "All included in the price. After you reply, we’ll message you on WhatsApp with how to pay. Your place is confirmed once your payment arrives.",
+    k6: "The menu", k6b: "All included in the price", bT: "The buffet", gT: "Drinks and music", b1: "Two kinds of bread", b1p: "with a Mediterranean dip", b2: "Marinated pink tomatoes", b2p: "with burrata and basil", b3: "Caesar salad", b3p: "with fried prawns", b4: "Mediterranean lasagne", b4p: "vegetarian", b5: "Roast beef", b5p: "cooked whole, with potato gratin and béarnaise sauce", b6: "Dessert", b6p: "our take on a Snickers, served in a glass", g1: "Vino Blanco", g1p: "InspiracIóN, the white wine from Terra IóN", g2: "Vino Tinto", g2p: "RebelIóN, the red wine from Terra IóN", g3: "Beer", g3p: "home-brewed", g4: "Water and lemonades", g5: "Live music", g5p: "Line-up to be announced.",
     k4: "Dress code", dressP: "Bring out your very best: evening gown or cocktail dress, suit, black tie or chinos with a shirt. Nothing is too much on this night.",
     dressH: "Ideas for men: suits in blue, grey and sand, black tie, a burgundy dinner jacket, chinos with a shirt.", dressD: "Ideas for women: evening gowns in gold, burgundy and midnight blue, a cocktail dress, a wrap dress, an ivory trouser suit.",
     k5: "Your reply", bis: "by 23 December", zusT: "Are you in?", zusP: "Tell us by Wednesday, 23 December, who’s coming and who eats what. You’ll get everything else on WhatsApp.",
@@ -179,10 +180,6 @@
   try { start ||= localStorage.getItem("gala-sprache"); } catch {}
   sprache((start || navigator.language || "de").startsWith("de") ? "de" : "en");
 
-  if (reduziert) return;
-
-  /* Scroll: eine Schleife für alle Szenen, Werte direkt am Element */
-  const kl = (v) => Math.min(1, Math.max(0, v)), zw = (p, a, b) => kl((p - a) / (b - a)), gl = (t) => t * t * (3 - 2 * t);
   // Für die Gastgeber: fünfmal kurz hintereinander aufs Logo tippen öffnet die Gästeliste (dort gilt das Kennwort)
   let tipps = 0, ruhe;
   $(".auftakt .logo-auf").addEventListener("click", () => {
@@ -190,15 +187,22 @@
     if (++tipps === 5) { tipps = 0; location.href = "gaeste.html"; }
   });
 
+  // iOS beachtet das Zoomverbot im Seitenkopf nicht
+  ["gesturestart", "gesturechange"].forEach((n) => document.addEventListener(n, (e) => e.preventDefault(), { passive: false }));
+
+  if (reduziert) return;
+
+  /* Scroll: eine Schleife für alle Szenen, Werte direkt am Element */
+  const kl = (v) => Math.min(1, Math.max(0, v)), zw = (p, a, b) => kl((p - a) / (b - a)), gl = (t) => t * t * (3 - 2 * t);
   const bild = $(".auftakt .bild"), scheibe = $(".scheibe"), sBild = $("img", scheibe), [v1, v2] = $$(".vor span"), vor = $(".vor"), nach = $(".nach");
-  const uhr = $(".uhr"), [h1, h2] = $$(".halt"), spur = $(".spur i"), gala = $(".gala"), stangen = $$(".stange"), zug = $$("[data-zug]"), szenen = Object.fromEntries($$("[data-szene]").map((s) => [s.dataset.szene, s]));
+  const uhr = $(".uhr"), [h1, h2] = $$(".halt"), spur = $(".spur i"), gala = $(".gala"), stangen = $$(".stange"), zug = $$("[data-zug]"), bogen = $(".bogen"), [b1, b2] = $$(".blatt"), bilder = $$(".bogen figure"), szenen = Object.fromEntries($$("[data-szene]").map((s) => [s.dataset.szene, s]));
   function malen() {
     const H = innerHeight, B = innerWidth;
     const lauf = (s) => { const r = s.getBoundingClientRect(); return r.bottom < -H || r.top > H * 1.2 ? null : kl(-r.top / (r.height - H)); };
     if (scrollY < H * 1.2) bild.style.transform = `translateY(${(scrollY * 0.05).toFixed(1)}px)`;
     let p = lauf(szenen.fenster);
     if (p !== null) {
-      const t = gl(zw(p, 0.04, 0.62)), mob = B <= 760, fb = mob ? B * 0.56 : Math.min(B * 0.27, H * 0.44), fh = Math.min(fb * 1.85, H * (mob ? 0.5 : 0.8));
+      const t = gl(zw(p, 0.04, 0.62)), mob = B <= 760, fb = mob ? B * 0.56 : Math.min(B * 0.27, H * 0.44), fh = Math.min(fb * 1.85, H * (mob ? (H < 640 ? 0.36 : 0.5) : 0.8));
       scheibe.style.clipPath = `inset(${((H - fh) / 2 * (1 - t)).toFixed(1)}px ${((B - fb) / 2 * (1 - t)).toFixed(1)}px round ${(fb / 2 * (1 - t)).toFixed(1)}px)`;
       sBild.style.transform = `translateX(${(mob ? 0 : 7 * (1 - t)).toFixed(2)}%) scale(${(1.18 - 0.18 * t).toFixed(4)})`;
       v1.style.transform = `translateX(${(-t * 30).toFixed(1)}vw)`; v2.style.transform = `translateX(${(t * 30).toFixed(1)}vw)`; vor.style.opacity = 1 - zw(t, 0.25, 0.7);
@@ -212,6 +216,19 @@
       h1.style.opacity = 1 - a; h1.style.transform = `translateY(${(-a * 50).toFixed(1)}px)`;
       h2.style.opacity = b; h2.style.transform = `translateY(${((1 - b) * 50).toFixed(1)}px)`;
       spur.style.transform = `scaleX(${t.toFixed(4)})`;
+    }
+    p = lauf(szenen.ort);
+    if (H < 500) { bogen.style.transform = ""; bilder.forEach((f) => (f.style.clipPath = "")); }
+    else if (p !== null) {
+      bogen.style.transform = `translateX(${(-gl(zw(p, 0.08, 0.95)) * Math.max(0, bogen.offsetWidth - bogen.parentElement.clientWidth)).toFixed(1)}px)`;
+      bilder.forEach((f, i) => (f.style.clipPath = i ? `inset(0 0 ${(100 * (1 - gl(zw(p, 0.3 * i - 0.3, 0.3 * i + 0.1)))).toFixed(1)}% 0)` : ""));
+    }
+    p = lauf(szenen.menue);
+    if (H < 500) [b1, b2].forEach((b) => (b.style.cssText = ""));
+    else if (p !== null) {
+      const a = gl(zw(p, 0.28, 0.5)), b = gl(zw(p, 0.5, 0.72));
+      b1.style.opacity = 1 - a; b1.style.transform = `translateY(${(-a * 50).toFixed(1)}px)`;
+      b2.style.opacity = b; b2.style.transform = `translateY(${((1 - b) * 50).toFixed(1)}px)`;
     }
     p = lauf(szenen.dress);
     if (p !== null) { gala.style.backgroundPosition = `50% ${(20 + p * 60).toFixed(1)}%`; gala.style.transform = `scale(${(0.86 + 0.14 * gl(kl(p * 1.3))).toFixed(4)})`;
@@ -239,12 +256,35 @@
   };
   const ziel = $("#zusage"), stopper = ["wheel", "touchstart", "pointerdown", "keydown"];
   let faehrt = false;
-  const halt = () => { faehrt = false; stopper.forEach((n) => removeEventListener(n, halt)); };
+
+  /* Touch: jede Station hält den Wisch einmal an, damit keine übersprungen wird.
+     An ist das nur, solange man genau auf einer Station steht. Im Formular und während der Fahrt ist es aus. */
+  const wurzel = document.documentElement, touch = matchMedia("(hover:none) and (pointer:coarse) and (min-height:500px)");
+  const rasten = [];
+  const raste = (s, klasse) => { const i = document.createElement("i"); i.className = klasse; s.append(i); rasten.push(i); };
+  $$(".szene").forEach((s) => { raste(s, "rast"); if (!s.matches(".drin")) raste(s, "rast ende"); });
+  const zielOben = () => ziel.getBoundingClientRect().top + scrollY;
+  const stationen = () => [...rasten.map((m) => { const r = m.getBoundingClientRect(); return scrollY + (m.className === "rast" ? r.top : r.bottom - innerHeight); }), 0, zielOben()];
+  let ruheRast, finger = false;
+  const einrasten = () => {
+    if (!touch.matches) return void wurzel.classList.remove("fangen");
+    if (faehrt || finger || scrollY >= zielOben() - 2 || document.activeElement?.matches("input,select")) return;
+    const nah = stationen().reduce((a, b) => (Math.abs(b - scrollY) < Math.abs(a - scrollY) ? b : a));
+    if (Math.abs(nah - scrollY) <= 2) wurzel.classList.add("fangen");
+    else if (!wurzel.classList.contains("fangen")) scrollTo({ top: nah, behavior: "smooth" });
+  };
+  const bald = () => { clearTimeout(ruheRast); ruheRast = setTimeout(einrasten, 160); };
+  addEventListener("scroll", () => { if (faehrt || scrollY >= zielOben() - 2) wurzel.classList.remove("fangen"); bald(); }, { passive: true });
+  addEventListener("touchstart", () => (finger = true), { passive: true });
+  ["touchend", "touchcancel"].forEach((n) => addEventListener(n, (e) => { finger = e.touches.length > 0; bald(); }, { passive: true }));
+  touch.addEventListener("change", bald); bald();
+
+  const halt = () => { faehrt = false; bald(); stopper.forEach((n) => removeEventListener(n, halt)); };
   $('a[href="#zusage"]').addEventListener("click", (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     if (faehrt) return;
-    faehrt = true;
+    faehrt = true; wurzel.classList.remove("fangen");
     const von = scrollY, t0 = performance.now();
     stopper.forEach((n) => addEventListener(n, halt, { passive: true }));
     const schritt = (jetzt) => {

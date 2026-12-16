@@ -93,24 +93,36 @@ a{color:inherit}
 .spur{height:3px;background:rgb(26 26 26/.14);margin-bottom:clamp(2rem,6vh,4rem)}
 .spur i{display:block;height:100%;background:var(--salbei);transform-origin:0 0}
 
-/* Weinbar */
-.bar{padding-bottom:clamp(6rem,14vw,12rem);overflow:hidden}
-.bar h2{max-width:14ch;margin:clamp(3rem,9vw,8rem) 0 clamp(3rem,7vw,6rem)}
-.bogen{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(1rem,4vw,4rem);align-items:start}
-.bogen figure{overflow:hidden;border-radius:50vw 50vw 0 0;aspect-ratio:3/4;position:relative}
-.bogen figure:nth-child(2){margin-top:38%}
+/* Der Ort: die Bilder ziehen beim Scrollen vorbei */
+.bar{height:240vh}
+.bar .buehne,.drin .buehne{display:flex;flex-direction:column;padding:0 var(--rand)}
+.bar .inhalt{flex:1;min-height:0;display:flex;flex-direction:column;gap:clamp(1.25rem,4svh,3rem);padding-bottom:clamp(1.5rem,5svh,3.5rem)}
+.bar h2{max-width:14ch;font-size:min(13vw,7.5svh)}
+.bogen{flex:1;min-height:0;display:flex;gap:clamp(.9rem,2.5vw,2.5rem);width:max-content;will-change:transform}
+.bogen figure{height:100%;aspect-ratio:3/4;overflow:hidden;border-radius:50vw 50vw 0 0;position:relative}
 .bogen img{position:absolute;inset:-9% 0;width:100%;height:118%;object-fit:cover;will-change:transform}
 
+/* Speisekarte: erst das Buffet, dann die Getränke */
+.menue{height:240vh;background:var(--salbei);color:var(--tinte)}
+.menue .buehne{display:flex;flex-direction:column;padding:0 var(--rand)}
+.blaetter{flex:1;min-height:0;display:grid;align-items:center;padding-bottom:clamp(1.25rem,4svh,3.5rem)}
+.blatt{grid-area:1/1;will-change:transform,opacity}
+.blatt h2{font-size:min(11vw,5.5rem,8.5svh);margin-bottom:min(1.75rem,2.5svh)}
+.blatt ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(2rem,6vw,6rem)}
+.blatt li{border-top:1px solid rgb(26 26 26/.35);padding:min(1.1rem,1.7svh) 0 min(1.4rem,2svh)}
+.blatt b{display:block;font:500 min(2.5rem,5svh)/1.15 var(--titel);text-transform:uppercase}.blatt b .ion{text-transform:none}
+.blatt li span{font-size:min(1.125rem,2.6svh);line-height:1.35}
+
 /* Inklusive */
-.drin{padding-bottom:clamp(5rem,12vw,10rem)}
-.drin .raster{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(2.5rem,7vw,7rem);align-items:end;padding-top:clamp(3rem,8vw,7rem)}
-.preis{font:600 clamp(8rem,25vw,22rem)/.95 var(--titel);font-variant-numeric:tabular-nums}
+.drin{height:170vh}
+.drin .raster{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(2.5rem,7vw,7rem);align-items:center;padding-bottom:clamp(1.5rem,5svh,4rem)}
+.preis{font:600 min(25vw,22rem,44svh)/.95 var(--titel);font-variant-numeric:tabular-nums}
 .preis small{font-size:.42em;font-weight:400;vertical-align:.95em;margin-left:.08em}
 .drin ul{list-style:none;padding:0}
-.drin li{border-top:1px solid rgb(26 26 26/.25);padding:1.1rem 0 1.4rem}
+.drin li{border-top:1px solid rgb(26 26 26/.25);padding:min(1.1rem,1.8svh) 0 min(1.4rem,2.2svh)}
 .drin li:last-child{border-bottom:1px solid rgb(26 26 26/.25)}
-.drin li b{font:500 clamp(2.25rem,5.5vw,5rem)/1.1 var(--titel);text-transform:uppercase;display:block}
-.hinweis{margin-top:1.75rem;max-width:36rem}
+.drin li b{font:500 min(5.5vw,5rem,9svh)/1.1 var(--titel);text-transform:uppercase;display:block}
+.hinweis{margin-top:min(1.75rem,3svh);max-width:36rem}
 
 /* Dresscode */
 .dress{height:220vh;background:var(--salbei);color:var(--tinte)}
@@ -153,16 +165,15 @@ footer img{height:8rem;width:auto}
 /* Auftauchen: versteckt wird nur, was das Skript noch unterhalb des Bildes findet */
 [data-auf=bereit]{opacity:0;transform:translateY(28px)}
 [data-auf]{transition:opacity 800ms var(--aus),transform 800ms var(--aus);transition-delay:calc(var(--n,0)*70ms)}
-.bogen figure{transition:clip-path 1200ms var(--weg);clip-path:inset(0)}
-.bogen figure[data-auf=bereit]{opacity:1;transform:none;clip-path:inset(0 0 88% 0)}
 
 @media(max-width:760px){
   .zeit .raster{grid-template-columns:1fr;align-content:center;gap:1.5rem}
   .uhr{font-size:43vw}
   .fenster .vor{flex-direction:column;padding:max(5rem,11svh) 0 9svh}.fenster .vor span{font-size:19vw}
-  .bogen{grid-template-columns:1fr 1fr;gap:.9rem}.bogen figure:first-child{grid-column:1/-1}.bogen figure:nth-child(2){margin-top:0}
+  .blatt ul{grid-template-columns:1fr}.blatt b{font-size:min(1.5rem,3.3svh)}.blatt li span{font-size:min(1rem,2.4svh)}.blatt li{padding:min(.65rem,1.1svh) 0 min(.85rem,1.4svh)}
   .drin .raster,.zusage .raster{grid-template-columns:1fr;align-items:start}
-  .preis{font-size:46vw}
+  .drin .raster{align-content:center;gap:min(2.25rem,3.5svh)}.unterpreis{margin-top:min(1rem,1.5svh)}
+  .preis{font-size:min(46vw,25svh)}.drin li b{font-size:min(2.25rem,5.4svh)}.hinweis{font-size:min(1.0625rem,2.5svh);line-height:1.5}
   .koepfe{gap:1.25rem}.regler output{min-width:2.5rem}.alle .regler output{min-width:4rem;font-size:3.5rem}
   .summe .knopf{width:100%}
   .kopf span+span{display:none}
@@ -171,10 +182,20 @@ footer img{height:8rem;width:auto}
   html{scroll-behavior:auto}
   .auftakt .bild img{animation:none!important}.auftakt .bild .b1{opacity:.6}
   *,*::before,*::after{animation-duration:1ms!important;animation-delay:0ms!important;transition-duration:1ms!important;transition-delay:0ms!important}
-  .fenster,.zeit,.dress{height:auto}.buehne{position:relative;height:auto;min-height:100svh}
+  .fenster,.zeit,.bar,.menue,.drin,.dress{height:auto}.blatt{grid-area:auto}.blaetter{gap:3rem;padding:2rem 0 4rem}.bogen{width:auto;overflow-x:auto;flex:none;height:60svh}.buehne{position:relative;height:auto;min-height:100svh}
   .zeit .raster{padding:3rem 0}.halt{grid-area:auto}.halte{gap:2.5rem}.uhr,#staub,.fenster .vor{display:none}.zeit .raster{grid-template-columns:1fr}
 }
-.nur-mobil{display:none}@media(max-width:760px){.nur-mobil{display:block}}
+/* Einladung: kein Zoomen, kein seitliches Verrutschen */
+.fest{touch-action:pan-x pan-y;overflow-x:clip}.fest body{overflow-x:clip}
+/* Touch: ein Wisch führt genau eine Station weiter. Im Formular ist das aus (seite.js). */
+.rast{position:absolute;left:0;top:0;width:1px;height:1px;pointer-events:none;scroll-snap-align:start;scroll-snap-stop:always}
+.rast.ende{top:auto;bottom:0;scroll-snap-align:end}
+.fangen{scroll-snap-type:y mandatory}.fangen .auftakt,.fangen .zusage{scroll-snap-align:start;scroll-snap-stop:always}
+@media(hover:none) and (pointer:coarse) and (min-height:500px) and (prefers-reduced-motion:no-preference){
+  .fenster,.zeit,.bar,.menue,.dress{height:200vh;height:200lvh}.drin{height:100vh;height:100lvh}
+}
+/* Handy quer: zu niedrig für eine feste Bühne */
+@media(max-height:499px){.bar,.menue,.drin{height:auto}.bar .buehne,.menue .buehne,.drin .buehne{position:relative;height:auto;overflow:hidden}.blatt{grid-area:auto}.blaetter{gap:2.5rem}.blatt b{font-size:1.5rem}.blatt li span{font-size:1rem}.bogen{flex:none;height:75svh}.bar h2{font-size:3rem}}
 .auftakt .logo-auf{position:relative;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 #zusage:focus{outline:0}
 /* Weiterleiten nach der Zusage */
@@ -221,3 +242,10 @@ footer img{height:8rem;width:auto}
 @media(prefers-reduced-motion:reduce){.stange{overflow-x:auto}}
 /* Schmale Handys: Personenwahl über die Ernährung setzen, damit nichts übersteht */
 @media(max-width:389px){.koepfe{grid-template-columns:minmax(0,1fr)}.alle{justify-items:start}.alle .regler{flex-direction:row;padding:.4rem .6rem}.alle .regler output{font-size:2.75rem;min-width:4.5rem}}
+
+/* Niedrige Handys: Logo kleiner, damit der Knopf ohne Scrollen zu sehen ist */
+@media(max-width:760px) and (max-height:640px){
+  .auftakt{padding-bottom:1.25rem}.auftakt .mitte{padding:3.25rem 0 .75rem}.l-zeichen{height:29svh}.l-schrift{width:min(15rem,62vw)}.logo-auf{gap:1rem}
+  .auftakt .unten{gap:1rem}.auftakt h1{font-size:1.75rem}.auftakt .unten p{font-size:1rem;margin-top:.25rem}
+  .danke .l-zeichen{height:7rem}.danke .l-schrift{width:11rem}
+}
