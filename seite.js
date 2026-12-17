@@ -17,7 +17,7 @@
     vor1: "One day", vor2: "early", nachT: "We’re celebrating a day early",
     nachP: "New Year’s Eve is on the 31st. We’re raising our glasses on the 30th, with you, good food and music at the Terra IóN winery.",
     k1: "The evening", datum: "30 December 2026", z1: "5 to 8 pm", z1T: "Welcome, Meet, Drink &amp; Talk", z1P: "Arrive and raise a glass from 5 pm, with aperitivos at the wine truck. From 6 to 8 pm, meet new people, glass of wine in hand.",
-    z2: "8 to 9 pm", z2T: "Dinner", z2P: "The buffet opens, with vegetarian and pescatarian dishes too.",
+    z2: "8 to 9 pm", z2T: "Dinner", z2P: "The buffet opens, with vegetarian dishes too.",
     z3: "9 pm to 1 am", z3T: "Celebrate, Dance, Drink, Enjoy", z3P: "Music on, glasses full. We’re celebrating and dancing until 1 am.",
     k2: "The place", barT: "A vault, a bar, plenty of wine", k3: "The ticket", pp: "per person",
     idee: "<b>The menu is our idea for the catering.</b> What we serve depends on how many of you join. The price stays the same.",
@@ -124,6 +124,8 @@
   function fuellen(d) {
     $("#name").value = d.name; $("#telefon").value = d.telefon;
     ["personen", ...KOST].forEach((k) => (stand[k] = d[k])); zeigen();
+    // Pescetarisch gibt es nicht mehr zur Auswahl. Wer es schon angegeben hat, sieht es weiter, damit nichts verloren geht.
+    $("#pesc").hidden = !stand.pescetarisch;
   }
   function bestaetigt() { danke(); $("#formular").hidden = true; $("#zu").hidden = true; $("#danke").hidden = false; }
 
