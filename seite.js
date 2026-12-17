@@ -20,6 +20,7 @@
     z2: "8 to 9 pm", z2T: "Dinner", z2P: "The buffet opens, with vegetarian and pescatarian dishes too.",
     z3: "9 pm to 1 am", z3T: "Celebrate, Dance, Drink, Enjoy", z3P: "Music on, glasses full. We’re celebrating and dancing until 1 am.",
     k2: "The place", barT: "A vault, a bar, plenty of wine", k3: "The ticket", pp: "per person",
+    idee: "<b>The menu is our idea for the catering.</b> What we serve depends on how many of you join. The price stays the same.",
     zahlung: "All included in the price. After you reply, we’ll message you on WhatsApp with how to pay. Your place is confirmed once your payment arrives.",
     b1: "Two kinds of bread", b1p: "with a Mediterranean dip", b2: "Marinated pink tomatoes", b2p: "with burrata and basil", b3: "Caesar salad", b3p: "with fried prawns", b4: "Mediterranean lasagne", b4p: "vegetarian", b5: "Roast beef", b5p: "cooked whole, with potato gratin and béarnaise sauce", b6: "Dessert", b6p: "our take on a Snickers, served in a glass", g1: "Vino Blanco", g1p: "InspiracIóN, the white wine from Terra IóN", g2: "Vino Tinto", g2p: "RebelIóN, the red wine from Terra IóN", g3: "Beer", g3p: "home-brewed", g4: "Water and lemonades",
     k4: "Dress code", dressP: "Bring out your very best: evening gown or cocktail dress, suit, black tie or chinos with a shirt. Nothing is too much on this night.",

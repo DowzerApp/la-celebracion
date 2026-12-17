@@ -115,6 +115,7 @@ a{color:inherit}
 .sorte h3{font:500 min(4vw,3.75rem,8svh)/1.1 var(--titel);text-transform:uppercase}
 .sorte ul{list-style:none;padding:0;margin-top:min(.9rem,1.6svh);display:grid;gap:min(.75rem,1.3svh)}
 .sorte li{font-size:.9375rem;line-height:1.35}.sorte li b{display:block;font-weight:600}
+.idee{margin-top:min(1.25rem,2svh);padding-left:.75rem;border-left:2px solid var(--salbei);max-width:22rem;font-size:.9375rem;line-height:1.4}.idee b{font-weight:600}
 .hinweis{margin-top:min(1.75rem,3svh);max-width:36rem}
 
 /* Dresscode */
@@ -172,7 +173,7 @@ footer img{height:8rem;width:auto}
   .drin .raster{align-content:center;gap:min(2.25rem,3.5svh)}.unterpreis{margin-top:min(1rem,1.5svh)}
   .drin .raster>div:first-child{display:flex;align-items:flex-end;gap:1rem}.drin .unterpreis{margin:0 0 .5rem}.preis{font-size:min(36vw,17svh)}.hinweis{font-size:min(.9375rem,2.3svh);line-height:1.45;margin-top:min(1.5rem,2.2svh)}
   .sorten{grid-template-columns:1.1fr 1fr;gap:min(1.25rem,1.8svh) 1.25rem}
-  .sorte h3{font-size:min(2rem,4.6svh)}.sorte ul{margin-top:min(.6rem,1svh);gap:min(.5rem,.8svh)}.sorte li{font-size:clamp(.75rem,1.8svh,.9375rem);line-height:1.3}
+  .sorte h3{font-size:min(2rem,4.6svh)}.sorte ul{margin-top:min(.6rem,1svh);gap:min(.5rem,.8svh)}.sorte li,.idee{font-size:clamp(.75rem,1.8svh,.9375rem);line-height:1.3}.idee{padding-left:.6rem}
   .koepfe{gap:1.25rem}.regler output{min-width:2.5rem}.alle .regler output{min-width:4rem;font-size:3.5rem}
   .summe .knopf{width:100%}
   .kopf span+span{display:none}
