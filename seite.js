@@ -194,6 +194,10 @@
   // Neu laden beginnt immer oben. Ein Sprungziel in der Adresse bleibt gültig.
   if (!location.hash) history.scrollRestoration = "manual";
 
+  // Höhe der Bilder beim Ort: so viel, wie unter der Überschrift frei ist
+  const reiheBilder = $(".bogen"), messen = () => reiheBilder.clientHeight && reiheBilder.style.setProperty("--bh", reiheBilder.clientHeight + "px");
+  messen(); new ResizeObserver(messen).observe(reiheBilder);
+
   if (reduziert) return;
 
   /* Scroll: eine Schleife für alle Szenen, Werte direkt am Element */
