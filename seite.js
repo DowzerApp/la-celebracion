@@ -26,7 +26,7 @@
     k4: "Dress code", dressP: "Bring out your very best: evening gown or cocktail dress, suit, black tie or chinos with a shirt. Nothing is too much on this night.",
     dressH: "Ideas for men: suits in blue, grey and sand, black tie, a burgundy dinner jacket, chinos with a shirt.", dressD: "Ideas for women: evening gowns in gold, burgundy and midnight blue, a cocktail dress, a wrap dress, an ivory trouser suit.",
     k5: "Your reply", bis: "by 23 December", zusT: "Are you in?", zusP: "Tell us by Wednesday, 23 December, who’s coming and who eats what. You’ll get everything else on WhatsApp.",
-    s1: "What’s your name?", s2: "How many of you are coming?", s3: "How can we reach you?", weiter: "Next", zurueck: "Back", fName: "Your name", fPers: "Guests", fDavon: "Of these", veg: "vegetarian", pesc: "pescatarian", fTel: "Your WhatsApp number",
+    s1: "What’s your name?", s2: "How many of you are coming?", s3: "How can we reach you?", weiter: "Next", zurueck: "Back", fName: "Your name", fPers: "Guests", fDavon: "Food", veg: "vegetarian", vegN: "For how many?", vegH: "Only tick this if someone in your group eats vegetarian.", fTel: "Your WhatsApp number",
     telH: "Include the country code. We only use your details to plan this gala.", senden: "Confirm my place",
     zuT: "Replies are closed", zuP: "The deadline was 23 December. Please contact your hosts directly.", gast: "A private invitation from Annika, Lisa, Domenic and Moritz", fuss: "Venue: Terra IóN winery, Carretera Capdellà, 07150 Andratx, Mallorca",
     alt1: "Green velvet sofa and floor lamp in front of the bar, with a draped curtain above", alt2: "Stone vault of the wine bar with patterned armchairs, the counter and a view of the barrels",
@@ -36,13 +36,13 @@
   $$("[data-t]").forEach((e) => (DE[e.dataset.t] = e.innerHTML));
   $$("[data-alt]").forEach((e) => (DE[e.dataset.alt] = e.alt));
   const W = {
-    de: { rest: (n) => (n === 0 ? "Alle Personen sind zugeordnet." : n === 1 ? "1 Person isst alles." : `${n} Personen essen alles.`), summe: (n) => `${n} × ${PREIS} €, Zahlung nach der Zusage`,
+    de: { summe: (n) => `${n} × ${PREIS} €, Zahlung nach der Zusage`,
       weniger: "weniger", mehr: "mehr", eName: "Bitte gib deinen Namen ein.", eTel: "Bitte gib die Nummer mit Ländervorwahl ein, zum Beispiel +49 170 1234567.",
       eNetz: "Deine Zusage ist nicht angekommen. Prüfe deine Verbindung und versuch es noch einmal.", eAus: "Die Zusage ist noch nicht freigeschaltet. Bitte melde dich direkt bei deinen Gastgebern.", laeuft: "Wird gesendet …", titel: "CELEBRACIóN · Vor-Silvester Gala",
       danke: (n, p) => [`Wir freuen uns auf dich, ${n}`, p === 1 ? "Deine Zusage für 1 Person ist da." : `Deine Zusage für ${p} Personen ist da.`, "Wir melden uns per WhatsApp mit den Zahlungsinfos und allem Weiteren. Dein Platz ist fest, sobald die Zahlung da ist.", "Auf diesem Gerät findest du hier jederzeit deinen Stand und neue Mitfahrgelegenheiten.", "Zusage ändern"],
       bezahlt: "Deine Zahlung ist da, dein Platz ist fest.", teilT: "Wen bringst du noch mit?", teilP: "Nur für enge Freunde und Familie. Bitte schick die Einladung nicht an Fremde und nicht in Gruppen. Jeder sagt selbst zu.", teilK: "Einladung weiterleiten", kopie: "Link kopieren", kopiert: "Link kopiert", kopieF: "Kopieren ging nicht. Hier ist der Link:",
       teilText: "Kommst du mit zur Vor-Silvester Gala? 30. Dezember, ab 17 Uhr, Weingut Terra IóN in Andratx. Hier kannst du zusagen:" },
-    en: { rest: (n) => (n === 0 ? "Everyone is accounted for." : n === 1 ? "1 guest eats everything." : `${n} guests eat everything.`), summe: (n) => `${n} × €${PREIS}, payable after you reply`,
+    en: { summe: (n) => `${n} × €${PREIS}, payable after you reply`,
       weniger: "fewer", mehr: "more", eName: "Please enter your name.", eTel: "Please enter the number with its country code, for example +44 7700 900123.",
       eNetz: "Your reply didn’t reach us. Check your connection and try again.", eAus: "Replies aren’t open yet. Please contact your hosts directly.", laeuft: "Sending …", titel: "CELEBRACIóN · Pre-New Year’s Eve Gala",
       danke: (n, p) => [`We look forward to seeing you, ${n}`, p === 1 ? "We have your reply for 1 guest." : `We have your reply for ${p} guests.`, "We’ll message you on WhatsApp with payment details and everything else. Your place is confirmed once your payment arrives.", "Come back on this device any time to see your details and new ride matches.", "Change my reply"],
@@ -50,7 +50,7 @@
       teilText: "Coming to the Pre-New Year’s Eve Gala? 30 December, from 5 pm, Terra IóN winery in Andratx. You can reply here:" },
   };
   let lang = "de";
-  const stand = { personen: 1, vegetarisch: 0, pescetarisch: 0 }, KOST = ["vegetarisch", "pescetarisch"];
+  const stand = { personen: 1, vegetarisch: 0 };
   let fertig = null;
   const von = (new URLSearchParams(location.search).get("von") || "").replace(/[^0-9a-f]/g, "").slice(0, 10);
 
@@ -66,21 +66,21 @@
     try { localStorage.setItem("gala-sprache", l); } catch {}
   }
 
-  /* Personen und Ernährung: die drei Angaben bleiben zusammen immer höchstens so hoch wie die Personenzahl */
-  const belegt = () => KOST.reduce((s, k) => s + stand[k], 0);
+  /* Personen und Ernährung: Häkchen an heißt mindestens eine Person vegetarisch, ab zwei Personen fragt der Zähler, wie viele */
   function zeigen() {
     $$(".regler").forEach((r) => {
       const f = r.dataset.feld, [minus, plus] = $$("button", r), name = $("#l-" + f).textContent;
       $("output", r).textContent = stand[f];
-      minus.disabled = f === "personen" ? stand.personen <= Math.max(1, belegt()) : stand[f] <= 0;
-      plus.disabled = f === "personen" ? stand.personen >= MAX : belegt() >= stand.personen;
+      minus.disabled = stand[f] <= 1;
+      plus.disabled = stand[f] >= (f === "personen" ? MAX : stand.personen);
       minus.setAttribute("aria-label", `${name}: ${W[lang].weniger}`); plus.setAttribute("aria-label", `${name}: ${W[lang].mehr}`);
     });
-    $("#rest").textContent = W[lang].rest(stand.personen - belegt());
+    $("#vegi").checked = stand.vegetarisch > 0; $("#wieviele").hidden = !stand.vegetarisch || stand.personen < 2;
     $("#summe").textContent = lang === "en" ? `€${stand.personen * PREIS}` : `${stand.personen * PREIS} €`;
     $("#summe-t").textContent = W[lang].summe(stand.personen);
   }
-  $$(".regler button").forEach((b) => b.addEventListener("click", () => { stand[b.closest(".regler").dataset.feld] += Number(b.dataset.d); zeigen(); }));
+  $$(".regler button").forEach((b) => b.addEventListener("click", () => { stand[b.closest(".regler").dataset.feld] += Number(b.dataset.d); stand.vegetarisch = Math.min(stand.vegetarisch, stand.personen); zeigen(); }));
+  $("#vegi").addEventListener("change", (e) => { stand.vegetarisch = e.target.checked ? 1 : 0; zeigen(); });
 
   function nummer(roh) {
     let t = roh.replace(/\(0\)/g, "").replace(/[^\d+]/g, "").replace(/^00/, "+").replace(/^\+(49|43|41|44)0+/, "+$1");
@@ -123,9 +123,7 @@
   let schluessel = "";
   function fuellen(d) {
     $("#name").value = d.name; $("#telefon").value = d.telefon;
-    ["personen", ...KOST].forEach((k) => (stand[k] = d[k])); zeigen();
-    // Pescetarisch gibt es nicht mehr zur Auswahl. Wer es schon angegeben hat, sieht es weiter, damit nichts verloren geht.
-    $("#pesc").hidden = !stand.pescetarisch;
+    stand.personen = d.personen; stand.vegetarisch = d.vegetarisch; zeigen();
   }
   function bestaetigt() { danke(); $("#formular").hidden = true; $("#zu").hidden = true; $("#danke").hidden = false; }
 
@@ -180,7 +178,7 @@
     if (!G.url) return void ($("#form-f").textContent = W[lang].eAus);
     knopf.disabled = true; const vorher = knopf.innerHTML; knopf.textContent = W[lang].laeuft;
     try {
-      const r = await rpc("gala_zusagen", { p_name: name, p_telefon: telefon, p_personen: stand.personen, p_vegetarisch: stand.vegetarisch, p_pescetarisch: stand.pescetarisch, p_vegan: 0, p_sprache: lang, p_website: $("#website").value, p_von: von, p_schluessel: schluessel });
+      const r = await rpc("gala_zusagen", { p_name: name, p_telefon: telefon, p_personen: stand.personen, p_vegetarisch: stand.vegetarisch, p_pescetarisch: 0, p_vegan: 0, p_sprache: lang, p_website: $("#website").value, p_von: von, p_schluessel: schluessel });
       schluessel = r?.schluessel || ""; merken(schluessel);
       const ganz = schluessel ? await rpc("gala_meine", { p_schluessel: schluessel }).catch(() => null) : null;
       fertig = ganz || { name, personen: stand.personen, code: r?.code, treffer: [] }; bestaetigt();

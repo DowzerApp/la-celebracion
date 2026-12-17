@@ -18,7 +18,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/antonio.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261217j">
+<link rel="stylesheet" href="style.css?v=20261217k">
 </head>
 <body>
 <div class="leiste"><div class="sprache" role="group" aria-label="Sprache / Language">
@@ -111,11 +111,10 @@
       <div class="koepfe">
         <div class="alle"><span class="beschr" id="l-personen" data-t="fPers">Personen</span>
           <div class="regler" data-feld="personen" role="group" aria-labelledby="l-personen"><button type="button" data-d="-1">−</button><output aria-live="polite">1</output><button type="button" data-d="1">+</button></div></div>
-        <div><p class="beschr" data-t="fDavon">Davon essen</p>
-          <div class="kost">
-            <div><span id="l-vegetarisch" data-t="veg">vegetarisch</span><div class="regler" data-feld="vegetarisch" role="group" aria-labelledby="l-vegetarisch"><button type="button" data-d="-1">−</button><output aria-live="polite">0</output><button type="button" data-d="1">+</button></div></div>
-            <div id="pesc" hidden><span id="l-pescetarisch" data-t="pesc">pescetarisch</span><div class="regler" data-feld="pescetarisch" role="group" aria-labelledby="l-pescetarisch"><button type="button" data-d="-1">−</button><output aria-live="polite">0</output><button type="button" data-d="1">+</button></div></div>
-          </div><p class="hilfe" id="rest"></p></div>
+        <div><p class="beschr" data-t="fDavon">Essen</p>
+          <label class="haken vegi"><input type="checkbox" id="vegi" aria-describedby="vegi-h"><span data-t="veg">vegetarisch</span></label>
+          <div class="wieviele" id="wieviele" hidden><span id="l-vegetarisch" data-t="vegN">Für wie viele?</span><div class="regler" data-feld="vegetarisch" role="group" aria-labelledby="l-vegetarisch"><button type="button" data-d="-1">−</button><output aria-live="polite">0</output><button type="button" data-d="1">+</button></div></div>
+          <p class="hilfe" id="vegi-h" data-t="vegH">Nur ankreuzen, wenn jemand von euch vegetarisch isst.</p></div>
       </div></section>
       <section class="schritt" hidden><h3 tabindex="-1" data-t="s3">Wie erreichen wir dich?</h3>
       <div><label for="telefon" data-t="fTel">Deine WhatsApp-Nummer</label><input id="telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="+49 170 1234567" required aria-describedby="telefon-h telefon-f"><p class="fehler" id="telefon-f"></p><p class="hilfe" id="telefon-h" data-t="telH">Mit Ländervorwahl. Wir nutzen deine Angaben nur für die Planung dieser Gala.</p></div>
@@ -132,5 +131,5 @@
 </main>
 <footer class="nacht"><img src="assets/logo-hell.svg" width="150" height="160" alt="CELEBRACIóN">
 <p><span data-t="gast">Private Einladung von Annika, Lisa, Domenic und Moritz</span><br><span data-t="fuss">Ort: Weingut Terra IóN, Carretera Capdellà, 07150 Andratx, Mallorca</span></p></footer>
-<script src="config.js?v=20261217j"></script><script src="fahrt.js?v=20261217j"></script><script src="seite.js?v=20261217j"></script>
+<script src="config.js?v=20261217k"></script><script src="fahrt.js?v=20261217k"></script><script src="seite.js?v=20261217k"></script>
 </body></html>
