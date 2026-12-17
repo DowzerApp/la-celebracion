@@ -18,7 +18,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/antonio.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261217c">
+<link rel="stylesheet" href="style.css?v=20261217f">
 </head>
 <body>
 <div class="leiste"><div class="sprache" role="group" aria-label="Sprache / Language">
@@ -104,7 +104,10 @@
       <p data-t="zusP">Sag uns bis Mittwoch, 23. Dezember, wer kommt und wer was isst. Alles Weitere bekommst du per WhatsApp.</p></div>
     <div>
     <form id="formular" novalidate>
-      <div><label for="name" data-t="fName">Dein Name</label><input id="name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="name-f"><p class="fehler" id="name-f"></p></div>
+      <div class="fortschritt"><p class="marke" id="schritt-t" aria-live="polite"></p><div class="balken"><i></i></div></div>
+      <section class="schritt"><h3 tabindex="-1" data-t="s1">Wie heißt du?</h3>
+      <div><label for="name" data-t="fName">Dein Name</label><input id="name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="name-f"><p class="fehler" id="name-f"></p></div></section>
+      <section class="schritt" hidden><h3 tabindex="-1" data-t="s2">Wie viele kommt ihr?</h3>
       <div class="koepfe">
         <div class="alle"><span class="beschr" id="l-personen" data-t="fPers">Personen</span>
           <div class="regler" data-feld="personen" role="group" aria-labelledby="l-personen"><button type="button" data-d="-1">−</button><output aria-live="polite">1</output><button type="button" data-d="1">+</button></div></div>
@@ -113,11 +116,13 @@
             <div><span id="l-vegetarisch" data-t="veg">vegetarisch</span><div class="regler" data-feld="vegetarisch" role="group" aria-labelledby="l-vegetarisch"><button type="button" data-d="-1">−</button><output aria-live="polite">0</output><button type="button" data-d="1">+</button></div></div>
             <div><span id="l-pescetarisch" data-t="pesc">pescetarisch</span><div class="regler" data-feld="pescetarisch" role="group" aria-labelledby="l-pescetarisch"><button type="button" data-d="-1">−</button><output aria-live="polite">0</output><button type="button" data-d="1">+</button></div></div>
           </div><p class="hilfe" id="rest"></p></div>
-      </div>
+      </div></section>
+      <section class="schritt" hidden><h3 tabindex="-1" data-t="s3">Wie erreichen wir dich?</h3>
       <div><label for="telefon" data-t="fTel">Deine WhatsApp-Nummer</label><input id="telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="+49 170 1234567" required aria-describedby="telefon-h telefon-f"><p class="fehler" id="telefon-f"></p><p class="hilfe" id="telefon-h" data-t="telH">Mit Ländervorwahl. Wir nutzen deine Angaben nur für die Planung dieser Gala.</p></div>
       <div class="falle" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-      <div class="summe"><div><strong id="summe">99 €</strong><span id="summe-t"></span></div><button class="knopf" type="submit" id="senden" data-t="senden">Verbindlich zusagen</button></div>
+      <div class="summe"><div><strong id="summe">99 €</strong><span id="summe-t"></span></div></div></section>
       <p class="fehler" id="form-f" role="alert"></p>
+      <div class="reihe"><button class="knopf" type="submit" id="weiter" data-t="weiter">Weiter</button><button class="knopf" type="submit" id="senden" data-t="senden" hidden>Verbindlich zusagen</button><button class="leise" type="button" id="zurueck" data-t="zurueck" hidden>Zurück</button></div>
     </form>
     <div class="danke" id="danke" tabindex="-1" hidden></div>
     <div id="zu" hidden><h3 class="gross" data-t="zuT">Die Anmeldung ist geschlossen</h3><p data-t="zuP">Die Frist war der 23. Dezember. Melde dich direkt bei deinen Gastgebern.</p></div>
@@ -127,5 +132,5 @@
 </main>
 <footer class="nacht"><img src="assets/logo-hell.svg" width="150" height="160" alt="CELEBRACIóN">
 <p><span data-t="gast">Private Einladung von Annika, Lisa, Domenic und Moritz</span><br><span data-t="fuss">Ort: Weingut Terra IóN, Carretera Capdellà, 07150 Andratx, Mallorca</span></p></footer>
-<script src="config.js?v=20261217c"></script><script src="fahrt.js?v=20261217c"></script><script src="seite.js?v=20261217c"></script>
+<script src="config.js?v=20261217f"></script><script src="fahrt.js?v=20261217f"></script><script src="seite.js?v=20261217f"></script>
 </body></html>

@@ -136,6 +136,11 @@ input:focus{outline:0;border-color:var(--gold)}input::placeholder{color:rgb(241 
 .hilfe{font-size:.9375rem;opacity:.78;margin-top:.5rem}
 .fehler{color:#F6B5A3;font-size:.9375rem;margin-top:.5rem}.fehler:empty{display:none}
 fieldset{border:0;padding:0;min-width:0}
+/* Schritte: Balken, Frage, Felder */
+.fortschritt .marke{font-size:.9375rem;opacity:.85}.balken{height:3px;margin-top:.6rem;background:rgb(241 237 228/.16);overflow:hidden}
+.balken i{display:block;height:100%;background:var(--gold);transform-origin:0 0;transform:scaleX(.33);transition:transform 520ms var(--aus)}
+.schritt{display:grid;gap:1.75rem}.schritt h3{font-size:clamp(2rem,3.6vw,3rem);line-height:1.1}.schritt h3:focus{outline:0}
+#formular{scroll-margin-top:1.5rem;align-content:start;min-height:27rem}#formular .reihe{margin-top:0}.fahrt .fortschritt{margin-bottom:1rem}
 .koepfe{display:grid;grid-template-columns:auto 1fr;gap:1.5rem clamp(1.5rem,4vw,3.5rem);align-items:center}
 .regler{display:flex;align-items:center}
 .regler button{width:2.875rem;height:2.875rem;border-radius:99px;border:1.5px solid rgb(241 237 228/.5);background:none;color:inherit;font:400 1.5rem/1 var(--text);cursor:pointer;transition:transform 140ms var(--aus),border-color 200ms ease,opacity 200ms ease}
@@ -213,11 +218,10 @@ footer img{height:8rem;width:auto}
 .arten b{display:block;font-size:1.0625rem}
 .arten button[aria-pressed="true"]{border-color:var(--gold);background:rgb(217 181 106/.14)}
 .fahrt h4:focus{outline:0}.fahrtform .felder{grid-template-columns:1fr 1fr;margin-top:0}.fahrtform .reihe{margin-top:0}.fahrtform .fehler:empty{display:none}
-.fahrtform{animation:auf 260ms var(--aus) both}
 .haken{display:flex;gap:.75rem;align-items:flex-start;cursor:pointer;font-weight:400;min-height:2.25rem}
 .haken input{flex:none;width:1.4rem;height:1.4rem;margin:.1rem 0 0;accent-color:var(--gold)}
 .felder{display:grid;gap:1rem;margin-top:.5rem}.felder label,.sitze label{font-size:.9375rem}
-.fahrt select{display:block;width:100%;min-height:3rem;margin-top:.35rem;padding:.25rem .75rem;border:1.5px solid rgb(241 237 228/.4);border-radius:0;background:var(--nacht-2);color:var(--papier);font:400 1rem var(--text)}
+.fahrt select{-webkit-appearance:none;appearance:none;display:block;width:100%;min-height:3rem;margin-top:.35rem;padding:.25rem 2.5rem .25rem .75rem;border:1.5px solid rgb(241 237 228/.4);border-radius:0;background:var(--nacht-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23F1EDE4' stroke-width='1.75'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right .9rem center;color:var(--papier);font:400 1rem var(--text)}
 .sitze select{width:6rem}
 .meine{margin-top:1rem;padding:1.1rem 1.25rem;background:var(--nacht-2)}
 .kopfzeile{font-weight:400}.meine .kopfzeile{font-weight:600}.weg{font-size:.9375rem;opacity:.88}.danke .weg{margin-top:.2rem}

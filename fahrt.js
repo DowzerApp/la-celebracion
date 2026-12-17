@@ -1,4 +1,24 @@
 /* Schritt 2 nach der Zusage: Fahrt eintragen, passende Gäste finden. Der Abgleich passiert in der Datenbank (datenbank/fahrten.sql bis fahrten-3.sql). */
+/* Übergang zwischen zwei Fragen: die alte gleitet kurz weg, die neue kommt gestaffelt nach. dir 1 vor, -1 zurück, 0 von unten. */
+window.GalaBlende = (() => {
+  const ruhig = matchMedia("(prefers-reduced-motion:reduce)"), AUS = "cubic-bezier(.23,1,.32,1)";
+  const weg = (dir, n) => (ruhig.matches ? "none" : dir ? `translateX(${dir * n}px)` : `translateY(${n / 2}px)`);
+  return {
+    async raus(els, dir) {
+      const l = els.map((e) => e.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: weg(-dir, 24) }], { duration: 150, easing: "ease-out", fill: "forwards" }));
+      await Promise.race([Promise.all(l.map((a) => a.finished)).catch(() => {}), new Promise((r) => setTimeout(r, 220))]);
+      setTimeout(() => l.forEach((a) => a.cancel()), 0);
+    },
+    rein(els, dir) {
+      els.forEach((e, i) => {
+        const a = e.animate([{ opacity: 0, transform: weg(dir, 36) }, { opacity: 1, transform: "none" }], { duration: 380, delay: i * 55, easing: AUS, fill: "backwards" });
+        // Hält der Browser Animationen an, darf trotzdem nichts unsichtbar bleiben
+        setTimeout(() => a.cancel(), 600 + i * 55);
+      });
+    },
+  };
+})();
+
 window.GalaFahrt = (() => {
   "use strict";
   const ORTE = {
@@ -48,7 +68,7 @@ window.GalaFahrt = (() => {
       fremd: "There was already a reply with this number. Add your ride on the device you first replied with, or ask us for your personal link.",
     },
   };
-  let entwurf = null, bearbeiten = false;
+  let entwurf = null, bearbeiten = false, wechselt = false;
 
   const mach = (tag, text, klasse) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (klasse) e.className = klasse; return e; };
   const ort = (o, l) => (l === "en" && o === "flughafen" ? "Palma Airport" : ORTE[o]);
@@ -65,14 +85,22 @@ window.GalaFahrt = (() => {
     if (!k.schluessel) return void box.append(mach("h4", t.titel), mach("p", t.fremd));
     if (steht) { box.append(mach("h4", t.deine)); return void ergebnis(box, k, t); }
     if (!wartet) return void formular(box, k, t);
-    const j = mach("button", t.jetzt, "leise"); j.type = "button"; j.onclick = () => { spaeter(false); zeichnen(box, k); zeigen(box); };
+    const j = mach("button", t.jetzt, "leise"); j.type = "button"; j.onclick = () => wechsel(box, k, 1, () => spaeter(false));
     box.append(mach("h4", t.deine), mach("p", t.spaeterP), j);
+  }
+
+  // Alles unter der Überschrift einzeln bewegen, damit die neue Frage gestaffelt kommt
+  const teile = (box) => [...box.children].flatMap((e) => (e.matches("form") ? [...e.children].flatMap((c) => (c.matches(".arten") ? [...c.children] : [c])) : [e]));
+  async function wechsel(box, k, dir, tun) {
+    if (wechselt) return; wechselt = true;
+    await window.GalaBlende.raus(teile(box), dir);
+    wechselt = false; tun(); zeichnen(box, k); window.GalaBlende.rein(teile(box), dir); zeigen(box);
   }
 
   // Nach jedem Schritt: Überschrift fokussieren und nur scrollen, wenn sie nicht zu sehen ist
   function zeigen(box) {
     const h = box.querySelector("h4"); h.tabIndex = -1; h.focus({ preventScroll: true });
-    const y = box.getBoundingClientRect().top; if (y < 0 || y > innerHeight * 0.6) box.scrollIntoView({ block: "start" });
+    const { top, bottom } = box.getBoundingClientRect(); if (top < 0 || (bottom > innerHeight && top > 24)) box.scrollIntoView({ block: "start" });
   }
 
   /* Eine Frage nach der anderen: 1 wie, 2 hin, 3 zurück, 4 Plätze und Zustimmung. Wer zu Fuß kommt, ist nach der ersten fertig. */
@@ -80,12 +108,16 @@ window.GalaFahrt = (() => {
     const da = k.daten.fahrt, f = da?.art === "fuss" ? null : da;
     entwurf ||= { frage: 1, art: da?.art || "", plaetze: f?.plaetze || 2, hin: f ? !!f.hin_ort : true, rueck: f ? !!f.rueck_ort : true, hin_ort: f?.hin_ort || "", hin_zeit: f?.hin_zeit || "", rueck_ort: f?.rueck_ort || "", rueck_zeit: f?.rueck_zeit || "", ja: !!f };
     const E = entwurf, form = mach("form", null, "fahrtform"), fehler = mach("p", "", "fehler"), reihe = mach("div", null, "reihe"); form.noValidate = true; fehler.setAttribute("role", "alert");
-    const gehe = (n) => { E.frage = n; zeichnen(box, k); zeigen(box); };
+    const gehe = (n) => wechsel(box, k, n > E.frage ? 1 : -1, () => (E.frage = n));
     const knopf = (text, klasse, tun) => { const b = mach("button", text, klasse); b.type = "button"; b.onclick = () => tun(b); return b; };
-    const kopf = (titel, hilfe) => { if (E.frage > 1) box.append(mach("p", t.frage(E.frage), "marke")); box.append(mach("h4", titel)); if (hilfe) box.append(mach("p", hilfe)); };
+    const kopf = (titel, hilfe) => { if (E.frage > 1) {
+        const f = mach("div", null, "fortschritt"), b = mach("div", null, "balken"), i = mach("i"); b.append(i); f.append(mach("p", t.frage(E.frage), "marke"), b); box.append(f);
+        i.style.transform = `scaleX(${(E.vorher || 1) / 4})`; i.getBoundingClientRect(); i.style.transform = `scaleX(${E.frage / 4})`;
+      }
+      E.vorher = E.frage; box.append(mach("h4", titel)); if (hilfe) box.append(mach("p", hilfe)); };
     const senden = async (inhalt, b) => {
       const vorher = [...b.childNodes]; b.disabled = true; b.textContent = t.laeuft;
-      try { k.daten = Object.assign(k.daten, await k.rpc("gala_fahrt", { p_schluessel: k.schluessel, ...inhalt })); entwurf = null; bearbeiten = false; spaeter(false); zeichnen(box, k); zeigen(box); }
+      try { const neu = await k.rpc("gala_fahrt", { p_schluessel: k.schluessel, ...inhalt }); await wechsel(box, k, 0, () => { Object.assign(k.daten, neu); entwurf = null; bearbeiten = false; spaeter(false); }); }
       catch { fehler.textContent = t.eNetz; b.disabled = false; b.replaceChildren(...vorher); }
     };
     const auswahl = (id, beschr, werte, leer) => {
@@ -99,12 +131,12 @@ window.GalaFahrt = (() => {
       kopf(t.titel, t.intro);
       const arten = mach("div", null, "arten");
       for (const [a, [x, y]] of Object.entries(t.arten)) {
-        const b = knopf("", "", () => { E.art = a; a === "fuss" ? senden({ p_art: "fuss" }, b) : gehe(2); });
+        const b = knopf("", "", () => { if (wechselt) return; E.art = a; [...arten.children].forEach((x) => x.setAttribute("aria-pressed", String(x === b))); a === "fuss" ? senden({ p_art: "fuss" }, b) : gehe(2); });
         b.dataset.art = a; b.setAttribute("aria-pressed", String(E.art === a)); b.append(mach("b", x), y); arten.append(b);
       }
       form.append(arten);
-      if (da) reihe.append(knopf(t.zurueck, "leise", () => { entwurf = null; bearbeiten = false; zeichnen(box, k); zeigen(box); }), knopf(t.loeschen, "leise", (b) => senden({}, b)));
-      else reihe.append(knopf(t.spaeter, "leise", () => { entwurf = null; spaeter(true); zeichnen(box, k); zeigen(box); }));
+      if (da) reihe.append(knopf(t.zurueck, "leise", () => wechsel(box, k, -1, () => { entwurf = null; bearbeiten = false; })), knopf(t.loeschen, "leise", (b) => senden({}, b)));
+      else reihe.append(knopf(t.spaeter, "leise", () => wechsel(box, k, 0, () => { entwurf = null; spaeter(true); })));
       return ende();
     }
     const los = mach("button", E.frage === 4 ? t.speichern : t.weiter, "knopf"), zurueck = knopf(t.zurueck, "leise", () => gehe(E.frage - 1)); los.type = "submit";
@@ -141,7 +173,7 @@ window.GalaFahrt = (() => {
 
   function ergebnis(box, k, t) {
     const { fahrt: f, treffer, bezahlt, name } = k.daten, meine = mach("div", null, "meine");
-    const a = mach("button", t.aendern, "leise"); a.type = "button"; a.onclick = () => { bearbeiten = true; entwurf = null; zeichnen(box, k); zeigen(box); };
+    const a = mach("button", t.aendern, "leise"); a.type = "button"; a.onclick = () => wechsel(box, k, 1, () => { bearbeiten = true; entwurf = null; });
     if (f.art === "fuss") { meine.append(mach("p", t.zuFuss, "kopfzeile"), a); return void box.append(meine); }
     meine.append(mach("p", `${t.arten[f.art][0]}${f.art === "auto" && !f.versorgt ? `, ${t.frei(f.plaetze)}` : ""}`, "kopfzeile"));
     if (f.hin_ort) meine.append(zeile(t, k.lang, "hin", f.hin_ort, f.hin_zeit));

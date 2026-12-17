@@ -25,7 +25,7 @@
     k4: "Dress code", dressP: "Bring out your very best: evening gown or cocktail dress, suit, black tie or chinos with a shirt. Nothing is too much on this night.",
     dressH: "Ideas for men: suits in blue, grey and sand, black tie, a burgundy dinner jacket, chinos with a shirt.", dressD: "Ideas for women: evening gowns in gold, burgundy and midnight blue, a cocktail dress, a wrap dress, an ivory trouser suit.",
     k5: "Your reply", bis: "by 23 December", zusT: "Are you in?", zusP: "Tell us by Wednesday, 23 December, who’s coming and who eats what. You’ll get everything else on WhatsApp.",
-    fName: "Your name", fPers: "Guests", fDavon: "Of these", veg: "vegetarian", pesc: "pescatarian", fTel: "Your WhatsApp number",
+    s1: "What’s your name?", s2: "How many of you are coming?", s3: "How can we reach you?", weiter: "Next", zurueck: "Back", fName: "Your name", fPers: "Guests", fDavon: "Of these", veg: "vegetarian", pesc: "pescatarian", fTel: "Your WhatsApp number",
     telH: "Include the country code. We only use your details to plan this gala.", senden: "Confirm my place",
     zuT: "Replies are closed", zuP: "The deadline was 23 December. Please contact your hosts directly.", gast: "A private invitation from Annika, Lisa, Domenic and Moritz", fuss: "Venue: Terra IóN winery, Carretera Capdellà, 07150 Andratx, Mallorca",
     alt1: "Green velvet sofa and floor lamp in front of the bar, with a draped curtain above", alt2: "Stone vault of the wine bar with patterned armchairs, the counter and a view of the barrels",
@@ -61,7 +61,7 @@
     $$("[data-alt]").forEach((e) => (e.alt = T[e.dataset.alt]));
     $$("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
     $$(".fehler").forEach((e) => (e.textContent = "")); $$("[aria-invalid]").forEach((e) => e.removeAttribute("aria-invalid"));
-    zeigen(); if (fertig) danke();
+    zeigen(); schrittZeigen(); if (fertig) danke();
     try { localStorage.setItem("gala-sprache", l); } catch {}
   }
 
@@ -137,16 +137,42 @@
     const fahrt = () => window.GalaFahrt.zeichnen(fb, { lang, rpc, schluessel, daten: fertig, offen: (o) => rest.forEach((e) => (e.hidden = o)) });
     if (Date.now() >= FRIST) return void fahrt();
     const hinweis = el("p", c), kn = el("button", k); hinweis.className = "aendern"; rest.push(hinweis, kn); kn.type = "button"; kn.className = "leise";
-    kn.onclick = () => { fertig = null; window.GalaFahrt.zuruecksetzen(); box.hidden = true; $("#formular").hidden = false; $("#name").focus(); };
+    kn.onclick = () => { fertig = null; window.GalaFahrt.zuruecksetzen(); box.hidden = true; schritt = 0; schrittZeigen(); $("#formular").hidden = false; window.GalaBlende.rein([...$("#formular").children], 0); $("#name").focus({ preventScroll: true }); $("#zusage").scrollIntoView({ block: "start" }); };
     fahrt();
   }
 
+  /* Zusage in drei Schritten: Name, Personen und Essen, Nummer. Abgeschickt wird erst im letzten. */
+  const schritte = $$("#formular .schritt"), fein = matchMedia("(hover:hover) and (pointer:fine)"); let schritt = 0, wechselt = false;
+  function schrittZeigen() {
+    const letzter = schritt === schritte.length - 1;
+    schritte.forEach((x, i) => (x.hidden = i !== schritt));
+    $("#weiter").hidden = letzter; $("#senden").hidden = !letzter; $("#zurueck").hidden = !schritt;
+    $("#schritt-t").textContent = lang === "en" ? `Step ${schritt + 1} of 3` : `Schritt ${schritt + 1} von 3`;
+    $("#formular .balken i").style.transform = `scaleX(${(schritt + 1) / schritte.length})`;
+  }
+  async function gehe(n) {
+    if (wechselt || n === schritt) return; wechselt = true;
+    const dir = n > schritt ? 1 : -1; $("#form-f").textContent = "";
+    await window.GalaBlende.raus([...schritte[schritt].children], dir);
+    schritt = n; schrittZeigen(); wechselt = false;
+    window.GalaBlende.rein([...schritte[n].children], dir);
+    // Am Rechner gleich ins Feld, am Handy bleibt die Tastatur zu, bis man tippt
+    (fein.matches && $("input", schritte[n]) || $("h3", schritte[n])).focus({ preventScroll: true });
+    const { top, bottom } = $("#formular").getBoundingClientRect(); if (top < 0 || bottom > innerHeight) $("#formular").scrollIntoView({ block: "start" });
+  }
+  // Safari am iPhone springt beim erneuten Fokussieren weg, deshalb selbst und nur bei Bedarf scrollen
+  function hin(id) { const e = $(id), r = e.getBoundingClientRect(); e.focus({ preventScroll: true }); if (r.top < 60 || r.bottom > innerHeight * 0.6) e.scrollIntoView({ block: "center" }); }
+  $("#zurueck").addEventListener("click", () => gehe(schritt - 1));
+
   $("#formular").addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (wechselt) return;
+    if (schritt === 0) { const ok = $("#name").value.trim().length > 1; melden("name", ok ? "" : W[lang].eName); return ok ? gehe(1) : hin("#name"); }
+    if (schritt === 1) return gehe(2);
     const name = $("#name").value.trim().replace(/\s+/g, " "), telefon = nummer($("#telefon").value), knopf = $("#senden");
     melden("name", name.length < 2 ? W[lang].eName : ""); melden("telefon", telefon ? "" : W[lang].eTel); $("#form-f").textContent = "";
-    if (name.length < 2) return $("#name").focus();
-    if (!telefon) return $("#telefon").focus();
+    if (name.length < 2) return gehe(0);
+    if (!telefon) return hin("#telefon");
     const G = window.GALA;
     if (!G.url) return void ($("#form-f").textContent = W[lang].eAus);
     knopf.disabled = true; const vorher = knopf.innerHTML; knopf.textContent = W[lang].laeuft;
