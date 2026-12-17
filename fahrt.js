@@ -1,4 +1,4 @@
-/* Schritt 2 nach der Zusage: Fahrt eintragen, passende Gäste finden. Der Abgleich passiert in der Datenbank (datenbank/fahrten.sql und fahrten-2.sql). */
+/* Schritt 2 nach der Zusage: Fahrt eintragen, passende Gäste finden. Der Abgleich passiert in der Datenbank (datenbank/fahrten.sql bis fahrten-3.sql). */
 window.GalaFahrt = (() => {
   "use strict";
   const ORTE = {
@@ -18,14 +18,14 @@ window.GalaFahrt = (() => {
   };
   const T = {
     de: {
-      schritt: "Schritt 2", titel: "Wie kommst du hin und zurück?", intro: "Trag deine Fahrt ein, dann siehst du Gäste mit ähnlicher Strecke. Fehlt dein Ort, nimm den nächstgelegenen.",
-      arten: { auto: ["Ich fahre selbst", "und habe Plätze frei"], taxi: ["Taxi teilen", "mit anderen Gästen"], mitfahrt: ["Ich suche eine Mitfahrt", "bei jemandem mit Auto"] },
+      titel: "Wie kommst du zur Gala?", intro: "Tipp auf das, was passt.", frage: (n) => `Frage ${n} von 4`, hinT: "Wo startest du?", rueckT: "Wohin geht es zurück?", ortHilfe: "Fehlt dein Ort, nimm den nächstgelegenen.", endeT: "Fast fertig", weiter: "Weiter", zurueck: "Zurück", ohneHin: "Ich brauche keine Hinfahrt", ohneRueck: "Ich brauche keine Rückfahrt", spaeter: "Weiß ich noch nicht", spaeterP: "Noch nicht eingetragen. Das kannst du hier jederzeit nachholen.", jetzt: "Jetzt eintragen",
+      arten: { auto: ["Ich fahre selbst", "und habe Plätze frei"], taxi: ["Taxi teilen", "mit anderen Gästen"], mitfahrt: ["Ich suche eine Mitfahrt", "bei jemandem mit Auto"], fuss: ["Ich komme zu Fuß", "und bin schon in der Nähe"] },
       plaetze: "Freie Plätze", hin: "Hinfahrt", rueck: "Rückfahrt", von: "Ich starte in", nach: "Ich fahre nach", ankunft: "Ankunft", abfahrt: "Abfahrt", waehlen: "Bitte wählen", flex: "flexibel",
       hinZeit: { 17: "um 17 Uhr zum Aperitivo", 20: "um 20 Uhr zum Essen" }, rueckZeit: { 22: "gegen 22 Uhr", 23: "gegen 23 Uhr", 24: "gegen Mitternacht", 25: "gegen 1 Uhr", 26: "gegen 2 Uhr" },
       nuechtern: "Wer fährt, bleibt bitte nüchtern.", ja: "Passende Gäste dürfen meinen Vornamen und meine Strecke sehen und mir per WhatsApp schreiben.",
       speichern: "Fahrt eintragen", laeuft: "Wird gespeichert …", aendern: "Fahrt ändern", loeschen: "Eintrag löschen",
-      eArt: "Bitte wähle, wie du fahren möchtest.", eOrt: "Bitte wähle für jede Fahrt einen Ort.", eRichtung: "Bitte wähle Hinfahrt, Rückfahrt oder beides.", eJa: "Ohne deine Zustimmung können wir dich mit niemandem zusammenbringen.", eNetz: "Das hat nicht geklappt. Bitte versuch es noch einmal.",
-      deine: "Deine Fahrt", treffer: "Das passt zu dir", leer: "Noch passt niemand. Schau in den nächsten Tagen wieder vorbei, es kommen laufend Gäste dazu.", neu: "Neu laden",
+      eOrt: "Bitte wähle einen Ort.", eRichtung: "Ohne Hinfahrt und Rückfahrt gibt es nichts zu vermitteln. Wähl bitte mindestens eine davon.", eJa: "Ohne deine Zustimmung können wir dich mit niemandem zusammenbringen.", eNetz: "Das hat nicht geklappt. Bitte versuch es noch einmal.",
+      deine: "Deine Fahrt", zuFuss: "Du kommst zu Fuß. Mehr brauchen wir nicht von dir.", treffer: "Das passt zu dir", leer: "Noch passt niemand. Schau in den nächsten Tagen wieder vorbei, es kommen laufend Gäste dazu.", neu: "Neu laden",
       versorgt: "Ich bin versorgt", istVersorgt: "Du bist versorgt. Wir schlagen dich niemandem mehr vor.", autoVoll: "Dein Auto ist voll. Wir schlagen dich niemandem mehr vor.", wieder: "Doch wieder suchen", wiederAuto: "Wieder Plätze anbieten", nochFrei: "Noch freie Plätze", null: "0, Auto ist voll",
       sperre: "Anschreiben kannst du die anderen, sobald deine Zahlung bei uns ist.", frei: (n) => (n === 1 ? "1 Platz frei" : `${n} Plätze frei`), pers: (n) => (n === 1 ? "1 Person" : `${n} Personen`),
       sucht: { auto: "fährt selbst", taxi: "möchte ein Taxi teilen", mitfahrt: "sucht eine Mitfahrt" }, weg: "in der Nähe oder auf dem Weg", schreiben: "Per WhatsApp schreiben",
@@ -33,14 +33,14 @@ window.GalaFahrt = (() => {
       fremd: "Mit dieser Nummer gab es schon eine Zusage. Deine Fahrt trägst du auf dem Gerät ein, mit dem du zuerst zugesagt hast, oder du fragst uns nach deinem persönlichen Link.",
     },
     en: {
-      schritt: "Step 2", titel: "How are you getting here and back?", intro: "Add your ride and you’ll see guests on a similar route. If your town isn’t listed, pick the nearest one.",
-      arten: { auto: ["I’m driving", "and have free seats"], taxi: ["Share a taxi", "with other guests"], mitfahrt: ["I’m looking for a lift", "with someone who’s driving"] },
+      titel: "How are you getting to the gala?", intro: "Tap whatever fits.", frage: (n) => `Question ${n} of 4`, hinT: "Where are you starting?", rueckT: "Where are you heading back to?", ortHilfe: "If your town isn’t listed, pick the nearest one.", endeT: "Almost done", weiter: "Next", zurueck: "Back", ohneHin: "I don’t need a ride there", ohneRueck: "I don’t need a ride back", spaeter: "I don’t know yet", spaeterP: "Not added yet. You can do it here any time.", jetzt: "Add it now",
+      arten: { auto: ["I’m driving", "and have free seats"], taxi: ["Share a taxi", "with other guests"], mitfahrt: ["I’m looking for a lift", "with someone who’s driving"], fuss: ["I’m walking", "and already nearby"] },
       plaetze: "Free seats", hin: "Getting there", rueck: "Going back", von: "I’m starting in", nach: "I’m going to", ankunft: "Arrival", abfahrt: "Departure", waehlen: "Please choose", flex: "flexible",
       hinZeit: { 17: "at 5 pm for aperitivos", 20: "at 8 pm for dinner" }, rueckZeit: { 22: "around 10 pm", 23: "around 11 pm", 24: "around midnight", 25: "around 1 am", 26: "around 2 am" },
       nuechtern: "If you’re driving, please stay sober.", ja: "Matching guests may see my first name and route and message me on WhatsApp.",
       speichern: "Add my ride", laeuft: "Saving …", aendern: "Change my ride", loeschen: "Delete my ride",
-      eArt: "Please choose how you’d like to travel.", eOrt: "Please choose a place for each ride.", eRichtung: "Please choose getting there, going back or both.", eJa: "We can’t match you with anyone without your consent.", eNetz: "That didn’t work. Please try again.",
-      deine: "Your ride", treffer: "Good matches for you", leer: "No matches yet. Check back over the next few days, guests are still joining.", neu: "Refresh",
+      eOrt: "Please choose a place.", eRichtung: "Without a ride there or back there’s nothing to match. Please choose at least one.", eJa: "We can’t match you with anyone without your consent.", eNetz: "That didn’t work. Please try again.",
+      deine: "Your ride", zuFuss: "You’re walking. That’s all we need from you.", treffer: "Good matches for you", leer: "No matches yet. Check back over the next few days, guests are still joining.", neu: "Refresh",
       versorgt: "I’m sorted", istVersorgt: "You’re sorted. We won’t suggest you to anyone else.", autoVoll: "Your car is full. We won’t suggest you to anyone else.", wieder: "Start looking again", wiederAuto: "Offer seats again", nochFrei: "Seats still free", null: "0, car is full",
       sperre: "You can message the others once we’ve received your payment.", frei: (n) => (n === 1 ? "1 free seat" : `${n} free seats`), pers: (n) => (n === 1 ? "1 person" : `${n} people`),
       sucht: { auto: "is driving", taxi: "wants to share a taxi", mitfahrt: "is looking for a lift" }, weg: "nearby or on the way", schreiben: "Message on WhatsApp",
@@ -53,63 +53,84 @@ window.GalaFahrt = (() => {
   const mach = (tag, text, klasse) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (klasse) e.className = klasse; return e; };
   const ort = (o, l) => (l === "en" && o === "flughafen" ? "Palma Airport" : ORTE[o]);
 
+  // „Weiß ich noch nicht“ merkt sich nur dieses Gerät
+  const SPAETER = "gala-fahrt-spaeter";
+  const spaeter = (an) => { try { if (an === undefined) return localStorage.getItem(SPAETER) === "1"; an ? localStorage.setItem(SPAETER, "1") : localStorage.removeItem(SPAETER); } catch { return false; } };
+
   function zeichnen(box, k) {
-    const t = T[k.lang], d = k.daten;
-    box.replaceChildren(mach("p", t.schritt, "marke"), mach("h4", t.titel));
-    if (!k.schluessel) return void box.append(mach("p", t.fremd));
-    d.fahrt && !bearbeiten ? ergebnis(box, k, t) : formular(box, k, t);
+    const t = T[k.lang], d = k.daten, steht = d.fahrt && !bearbeiten, wartet = !d.fahrt && !entwurf && spaeter();
+    box.replaceChildren();
+    // Solange Fragen offen sind, bleibt der Rest der Seite ausgeblendet
+    k.offen?.(!!k.schluessel && !steht && !wartet);
+    if (!k.schluessel) return void box.append(mach("h4", t.titel), mach("p", t.fremd));
+    if (steht) { box.append(mach("h4", t.deine)); return void ergebnis(box, k, t); }
+    if (!wartet) return void formular(box, k, t);
+    const j = mach("button", t.jetzt, "leise"); j.type = "button"; j.onclick = () => { spaeter(false); zeichnen(box, k); zeigen(box); };
+    box.append(mach("h4", t.deine), mach("p", t.spaeterP), j);
   }
 
-  function formular(box, k, t) {
-    const f = k.daten.fahrt;
-    entwurf ||= { art: f?.art || "", plaetze: f?.plaetze || Math.max(1, Math.min(7, 2)), hin: f ? !!f.hin_ort : true, rueck: f ? !!f.rueck_ort : true, hin_ort: f?.hin_ort || "", hin_zeit: f?.hin_zeit || "", rueck_ort: f?.rueck_ort || "", rueck_zeit: f?.rueck_zeit || "", ja: !!f };
-    const E = entwurf, form = mach("form", null, "fahrtform"); form.noValidate = true;
-    const auswahl = (id, beschr, werte, leer) => {
-      const w = mach("label", beschr), s = mach("select"); s.id = "f-" + id; w.htmlFor = s.id;
-      s.append(new Option(leer, ""), ...werte.map(([v, x]) => new Option(x, v))); s.value = E[id];
-      s.onchange = () => {
-        E[id] = s.value;
-        // Der Rückweg geht meist dorthin, wo man gestartet ist
-        if (id === "hin_ort" && !E.rueck_ort) { E.rueck_ort = s.value; const r = form.querySelector("#f-rueck_ort"); if (r) r.value = s.value; }
-      };
-      const h = mach("div"); h.append(w, s); return h;
-    };
-    const arten = mach("fieldset", null, "arten"); arten.append(mach("legend", t.titel, "vh"));
-    for (const [a, [x, y]] of Object.entries(t.arten)) {
-      const l = mach("label"), r = mach("input"); r.type = "radio"; r.name = "art"; r.value = a; r.checked = E.art === a;
-      r.onchange = () => { E.art = a; sitze.hidden = a !== "auto"; };
-      const s = mach("span"); s.append(mach("b", x), y); l.append(r, s); arten.append(l);
-    }
-    const sitze = mach("div", null, "sitze"); sitze.hidden = E.art !== "auto";
-    const sl = mach("label", t.plaetze), ss = mach("select"); ss.id = "f-plaetze"; sl.htmlFor = ss.id;
-    ss.append(...[1, 2, 3, 4, 5, 6, 7].map((n) => new Option(n, n))); ss.value = E.plaetze; ss.onchange = () => (E.plaetze = Number(ss.value));
-    sitze.append(sl, ss, mach("p", t.nuechtern, "hilfe"));
+  // Nach jedem Schritt: Überschrift fokussieren und nur scrollen, wenn sie nicht zu sehen ist
+  function zeigen(box) {
+    const h = box.querySelector("h4"); h.tabIndex = -1; h.focus({ preventScroll: true });
+    const y = box.getBoundingClientRect().top; if (y < 0 || y > innerHeight * 0.6) box.scrollIntoView({ block: "start" });
+  }
 
-    const wege = mach("div", null, "wege"), orte = Object.keys(ORTE).map((o) => [o, ort(o, k.lang)]);
-    for (const [r, o, z, zeiten] of [["hin", t.von, t.ankunft, t.hinZeit], ["rueck", t.nach, t.abfahrt, t.rueckZeit]]) {
-      const g = mach("div", null, "strecke"), l = mach("label", null, "haken"), c = mach("input"); c.type = "checkbox"; c.checked = E[r]; l.append(c, mach("b", t[r]));
-      const felder = mach("div", null, "felder"); felder.hidden = !E[r];
-      felder.append(auswahl(r + "_ort", o, orte, t.waehlen), auswahl(r + "_zeit", z, Object.entries(zeiten), t.flex));
-      c.onchange = () => { E[r] = c.checked; felder.hidden = !c.checked; };
-      g.append(l, felder); wege.append(g);
+  /* Eine Frage nach der anderen: 1 wie, 2 hin, 3 zurück, 4 Plätze und Zustimmung. Wer zu Fuß kommt, ist nach der ersten fertig. */
+  function formular(box, k, t) {
+    const da = k.daten.fahrt, f = da?.art === "fuss" ? null : da;
+    entwurf ||= { frage: 1, art: da?.art || "", plaetze: f?.plaetze || 2, hin: f ? !!f.hin_ort : true, rueck: f ? !!f.rueck_ort : true, hin_ort: f?.hin_ort || "", hin_zeit: f?.hin_zeit || "", rueck_ort: f?.rueck_ort || "", rueck_zeit: f?.rueck_zeit || "", ja: !!f };
+    const E = entwurf, form = mach("form", null, "fahrtform"), fehler = mach("p", "", "fehler"), reihe = mach("div", null, "reihe"); form.noValidate = true; fehler.setAttribute("role", "alert");
+    const gehe = (n) => { E.frage = n; zeichnen(box, k); zeigen(box); };
+    const knopf = (text, klasse, tun) => { const b = mach("button", text, klasse); b.type = "button"; b.onclick = () => tun(b); return b; };
+    const kopf = (titel, hilfe) => { if (E.frage > 1) box.append(mach("p", t.frage(E.frage), "marke")); box.append(mach("h4", titel)); if (hilfe) box.append(mach("p", hilfe)); };
+    const senden = async (inhalt, b) => {
+      const vorher = [...b.childNodes]; b.disabled = true; b.textContent = t.laeuft;
+      try { k.daten = Object.assign(k.daten, await k.rpc("gala_fahrt", { p_schluessel: k.schluessel, ...inhalt })); entwurf = null; bearbeiten = false; spaeter(false); zeichnen(box, k); zeigen(box); }
+      catch { fehler.textContent = t.eNetz; b.disabled = false; b.replaceChildren(...vorher); }
+    };
+    const auswahl = (id, beschr, werte, leer) => {
+      const w = mach("label", beschr), s = mach("select"), h = mach("div"); s.id = "f-" + id; w.htmlFor = s.id;
+      s.append(new Option(leer, ""), ...werte.map(([v, x]) => new Option(x, v))); s.value = E[id];
+      s.onchange = () => { E[id] = s.value; fehler.textContent = ""; }; h.append(w, s); return h;
+    };
+    const ende = (los) => { form.append(fehler, reihe); form.onsubmit = (e) => { e.preventDefault(); los?.(); }; box.append(form); };
+
+    if (E.frage === 1) {
+      kopf(t.titel, t.intro);
+      const arten = mach("div", null, "arten");
+      for (const [a, [x, y]] of Object.entries(t.arten)) {
+        const b = knopf("", "", () => { E.art = a; a === "fuss" ? senden({ p_art: "fuss" }, b) : gehe(2); });
+        b.dataset.art = a; b.setAttribute("aria-pressed", String(E.art === a)); b.append(mach("b", x), y); arten.append(b);
+      }
+      form.append(arten);
+      if (da) reihe.append(knopf(t.zurueck, "leise", () => { entwurf = null; bearbeiten = false; zeichnen(box, k); zeigen(box); }), knopf(t.loeschen, "leise", (b) => senden({}, b)));
+      else reihe.append(knopf(t.spaeter, "leise", () => { entwurf = null; spaeter(true); zeichnen(box, k); zeigen(box); }));
+      return ende();
     }
-    const jl = mach("label", null, "haken ja"), jc = mach("input"); jc.type = "checkbox"; jc.checked = E.ja; jc.onchange = () => (E.ja = jc.checked); jl.append(jc, mach("span", t.ja));
-    const fehler = mach("p", "", "fehler"); fehler.setAttribute("role", "alert");
-    const reihe = mach("div", null, "reihe"), los = mach("button", t.speichern, "knopf"); los.type = "submit"; reihe.append(los);
-    const senden = async (inhalt, knopf) => {
-      const vorher = knopf.textContent; knopf.disabled = true; knopf.textContent = t.laeuft;
-      try { k.daten = Object.assign(k.daten, await k.rpc("gala_fahrt", { p_schluessel: k.schluessel, ...inhalt })); entwurf = null; bearbeiten = false; zeichnen(box, k); box.focus({ preventScroll: true }); }
-      catch { fehler.textContent = t.eNetz; knopf.disabled = false; knopf.textContent = vorher; }
-    };
-    if (f) { const x = mach("button", t.loeschen, "leise"); x.type = "button"; x.onclick = () => senden({}, x); reihe.append(x); }
-    form.onsubmit = (e) => {
-      e.preventDefault();
-      fehler.textContent = !E.art ? t.eArt : !E.hin && !E.rueck ? t.eRichtung : (E.hin && !E.hin_ort) || (E.rueck && !E.rueck_ort) ? t.eOrt : !E.ja ? t.eJa : "";
-      if (fehler.textContent) return;
+    const los = mach("button", E.frage === 4 ? t.speichern : t.weiter, "knopf"), zurueck = knopf(t.zurueck, "leise", () => gehe(E.frage - 1)); los.type = "submit";
+    if (E.frage < 4) {
+      const r = E.frage === 2 ? "hin" : "rueck", hin = r === "hin";
+      kopf(hin ? t.hinT : t.rueckT, t.ortHilfe);
+      // Der Rückweg geht meist dorthin, wo man gestartet ist
+      if (!hin && !E.rueck_ort) E.rueck_ort = E.hin_ort;
+      const felder = mach("div", null, "felder");
+      felder.append(auswahl(r + "_ort", hin ? t.von : t.nach, Object.keys(ORTE).map((o) => [o, ort(o, k.lang)]), t.waehlen), auswahl(r + "_zeit", hin ? t.ankunft : t.abfahrt, Object.entries(hin ? t.hinZeit : t.rueckZeit), t.flex));
+      form.append(felder);
+      reihe.append(los, knopf(hin ? t.ohneHin : t.ohneRueck, "leise", () => { if (!hin && !E.hin) return void (fehler.textContent = t.eRichtung); E[r] = false; gehe(E.frage + 1); }), zurueck);
+      return ende(() => { if (!E[r + "_ort"]) return void (fehler.textContent = t.eOrt); E[r] = true; gehe(E.frage + 1); });
+    }
+    kopf(t.endeT);
+    if (E.art === "auto") {
+      const w = mach("div", null, "sitze"), l = mach("label", t.plaetze), s = mach("select"); s.id = "f-plaetze"; l.htmlFor = s.id;
+      s.append(...[1, 2, 3, 4, 5, 6, 7].map((n) => new Option(n, n))); s.value = E.plaetze; s.onchange = () => (E.plaetze = Number(s.value));
+      w.append(l, s, mach("p", t.nuechtern, "hilfe")); form.append(w);
+    }
+    const jl = mach("label", null, "haken ja"), jc = mach("input"); jc.type = "checkbox"; jc.checked = E.ja; jc.onchange = () => { E.ja = jc.checked; fehler.textContent = ""; }; jl.append(jc, mach("span", t.ja)); form.append(jl);
+    reihe.append(los, zurueck);
+    ende(() => {
+      if (!E.ja) return void (fehler.textContent = t.eJa);
       senden({ p_art: E.art, p_plaetze: E.art === "auto" ? E.plaetze : 0, p_hin_ort: E.hin ? E.hin_ort : null, p_hin_zeit: E.hin && E.hin_zeit ? Number(E.hin_zeit) : null, p_rueck_ort: E.rueck ? E.rueck_ort : null, p_rueck_zeit: E.rueck && E.rueck_zeit ? Number(E.rueck_zeit) : null }, los);
-    };
-    form.append(arten, sitze, wege, jl, fehler, reihe);
-    box.append(mach("p", t.intro), form);
+    });
   }
 
   function zeile(t, l, richtung, o, zeit, zusatz) {
@@ -120,10 +141,11 @@ window.GalaFahrt = (() => {
 
   function ergebnis(box, k, t) {
     const { fahrt: f, treffer, bezahlt, name } = k.daten, meine = mach("div", null, "meine");
-    meine.append(mach("p", `${t.deine}: ${t.arten[f.art][0]}${f.art === "auto" && !f.versorgt ? `, ${t.frei(f.plaetze)}` : ""}`, "kopfzeile"));
+    const a = mach("button", t.aendern, "leise"); a.type = "button"; a.onclick = () => { bearbeiten = true; entwurf = null; zeichnen(box, k); zeigen(box); };
+    if (f.art === "fuss") { meine.append(mach("p", t.zuFuss, "kopfzeile"), a); return void box.append(meine); }
+    meine.append(mach("p", `${t.arten[f.art][0]}${f.art === "auto" && !f.versorgt ? `, ${t.frei(f.plaetze)}` : ""}`, "kopfzeile"));
     if (f.hin_ort) meine.append(zeile(t, k.lang, "hin", f.hin_ort, f.hin_zeit));
     if (f.rueck_ort) meine.append(zeile(t, k.lang, "rueck", f.rueck_ort, f.rueck_zeit));
-    const a = mach("button", t.aendern, "leise"); a.type = "button"; a.onclick = () => { bearbeiten = true; entwurf = null; zeichnen(box, k); }; 
     const auto = f.art === "auto", fehler = mach("p", "", "fehler"); fehler.setAttribute("role", "alert");
     const melden = async (feld, versorgt, plaetze) => {
       feld.disabled = true;

@@ -107,7 +107,7 @@
     k.addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(link); m.textContent = T.kopiert; } catch { m.textContent = `${T.kopieF} ${link}`; }
     });
-    reihe.append(a, k); feld.append(neu("h4", T.teilT), neu("p", T.teilP), reihe, m); box.append(feld);
+    reihe.append(a, k); feld.append(neu("h4", T.teilT), neu("p", T.teilP), reihe, m); box.append(feld); return feld;
   }
 
   /* Aufruf der Datenbankfunktionen */
@@ -133,12 +133,12 @@
     const el = (t, x) => { const e = document.createElement(t); e.textContent = x; box.append(e); return e; };
     el("h3", h); el("p", a); el("p", fertig.bezahlt ? W[lang].bezahlt : b);
     const fb = document.createElement("section"); fb.className = "fahrt"; fb.tabIndex = -1; box.append(fb);
-    window.GalaFahrt.zeichnen(fb, { lang, rpc, schluessel, daten: fertig });
-    teilen(box);
-    if (Date.now() >= FRIST) return;
-    el("p", c).className = "aendern";
-    const kn = el("button", k); kn.type = "button"; kn.className = "leise";
+    const rest = [teilen(box)];
+    const fahrt = () => window.GalaFahrt.zeichnen(fb, { lang, rpc, schluessel, daten: fertig, offen: (o) => rest.forEach((e) => (e.hidden = o)) });
+    if (Date.now() >= FRIST) return void fahrt();
+    const hinweis = el("p", c), kn = el("button", k); hinweis.className = "aendern"; rest.push(hinweis, kn); kn.type = "button"; kn.className = "leise";
     kn.onclick = () => { fertig = null; window.GalaFahrt.zuruecksetzen(); box.hidden = true; $("#formular").hidden = false; $("#name").focus(); };
+    fahrt();
   }
 
   $("#formular").addEventListener("submit", async (e) => {

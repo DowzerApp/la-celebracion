@@ -42,7 +42,7 @@ window.GalaUebersicht = (() => {
   const gemerkt = () => { try { return JSON.parse(localStorage.getItem("gala-bescheid")) || {}; } catch { return {}; } };
 
   function zeichnen(box, daten, basis) {
-    const mit = daten.filter((d) => d.fahrt), versorgt = mit.filter((d) => d.fahrt.versorgt);
+    const mit = daten.filter((d) => d.fahrt && d.fahrt.art !== "fuss"), versorgt = mit.filter((d) => d.fahrt.versorgt);
     box.replaceChildren(mach("h2", "Fahrten"));
     if (!mit.length) return void box.append(mach("p", "Noch hat niemand eine Fahrt eingetragen.", "hilfe"));
     if (versorgt.length) box.append(mach("p", `${zahl(versorgt.length, "Zusage ist", "Zusagen sind")} versorgt und hier nicht mehr aufgeführt.`, "hilfe"));

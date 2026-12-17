@@ -205,14 +205,14 @@ footer img{height:8rem;width:auto}
 .fahrt h4{font:500 clamp(1.75rem,3vw,2.5rem)/1.15 var(--titel);text-transform:uppercase;letter-spacing:.02em;margin:.35rem 0 .5rem}
 .fahrt h5{font:500 1.5rem/1.2 var(--titel);text-transform:uppercase;letter-spacing:.02em;margin:1.75rem 0 .35rem}
 .fahrtform{gap:1.5rem;margin-top:1.25rem}
-.arten{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
-.arten label{position:relative;display:block;cursor:pointer;font-weight:400}
-.arten input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
-.arten span{display:block;height:100%;padding:1rem;border:1.5px solid rgb(241 237 228/.35);font-size:.9375rem;line-height:1.4;transition:border-color 200ms ease,background-color 200ms ease}
+.arten{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem}
+.arten button{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;padding:1rem;border:1.5px solid rgb(241 237 228/.35);background:none;color:inherit;font:400 .9375rem/1.4 var(--text);text-align:left;cursor:pointer;transition:border-color 200ms ease,background-color 200ms ease,transform 140ms var(--aus)}
+.arten button:active{transform:scale(.98)}.arten button:disabled{cursor:default;opacity:.7}
+@media(hover:hover) and (pointer:fine){.arten button:hover{border-color:var(--gold)}}
 .arten b{display:block;font-size:1.0625rem}
-.arten input:checked+span{border-color:var(--gold);background:rgb(217 181 106/.14)}
-.arten input:focus-visible+span{outline:2px solid var(--gold);outline-offset:3px}
-.wege{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 2rem}
+.arten button[aria-pressed="true"]{border-color:var(--gold);background:rgb(217 181 106/.14)}
+.fahrt h4:focus{outline:0}.fahrtform .felder{grid-template-columns:1fr 1fr;margin-top:0}.fahrtform .reihe{margin-top:0}.fahrtform .fehler:empty{display:none}
+.fahrtform{animation:auf 260ms var(--aus) both}
 .haken{display:flex;gap:.75rem;align-items:flex-start;cursor:pointer;font-weight:400;min-height:2.25rem}
 .haken input{flex:none;width:1.4rem;height:1.4rem;margin:.1rem 0 0;accent-color:var(--gold)}
 .felder{display:grid;gap:1rem;margin-top:.5rem}.felder label,.sitze label{font-size:.9375rem}
@@ -222,7 +222,7 @@ footer img{height:8rem;width:auto}
 .kopfzeile{font-weight:400}.meine .kopfzeile{font-weight:600}.weg{font-size:.9375rem;opacity:.88}.danke .weg{margin-top:.2rem}
 .treffer{list-style:none;padding:0;margin:.75rem 0}.treffer li{padding:1rem 0;border-top:1px solid rgb(241 237 228/.2)}
 .treffer .kopfzeile b{font-size:1.125rem}a.leise{display:inline-flex;align-items:center}
-@media(max-width:760px){.arten,.wege{grid-template-columns:1fr}}
+@media(max-width:760px){.zusage:has(#danke:not([hidden])) .links{display:none}.arten{gap:.6rem}.arten button{padding:.85rem .8rem;font-size:.875rem}.arten b{font-size:1rem;line-height:1.3;margin-bottom:.15rem}.fahrtform .felder{grid-template-columns:1fr}}
 .danke:focus,.danke:focus-visible{outline:0}
 /* Dresscode: zwei Kleiderstangen */
 .stange{position:relative;flex:none;margin:0 calc(var(--rand)*-1);overflow:hidden;--hoehe:22svh}
