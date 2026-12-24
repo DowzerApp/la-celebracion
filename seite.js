@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const $ = (s, w = document) => w.querySelector(s), $$ = (s, w = document) => [...w.querySelectorAll(s)];
-  const PREIS = 99, MAX = 12, FRIST = Date.parse("2026-12-24T00:00:00+01:00");
+  const PREIS = 99, MAX = 12, FRIST = Date.parse("2026-12-30T15:00:00+01:00");
   const reduziert = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* Der Auftakt startet erst, wenn die Seite wirklich zu sehen ist */
@@ -25,10 +25,10 @@
     b1: "Two kinds of bread", b1p: "with a Mediterranean dip", b2: "Marinated pink tomatoes", b2p: "with burrata and basil", b3: "Caesar salad", b3p: "with fried prawns", b4: "Mediterranean lasagne", b4p: "vegetarian", b5: "Roast beef", b5p: "cooked whole, with potato gratin and béarnaise sauce", b6: "Dessert", b6p: "our take on a Snickers, served in a glass", g1: "Vino Blanco", g1p: "InspiracIóN, the white wine from Terra IóN", g2: "Vino Tinto", g2p: "RebelIóN, the red wine from Terra IóN", g3: "Beer", g3p: "home-brewed", g4: "Water and lemonades",
     k4: "Dress code", dressP: "Bring out your very best: evening gown or cocktail dress, suit, black tie or chinos with a shirt. Nothing is too much on this night.",
     dressH: "Ideas for men: suits in blue, grey and sand, black tie, a burgundy dinner jacket, chinos with a shirt.", dressD: "Ideas for women: evening gowns in gold, burgundy and midnight blue, a cocktail dress, a wrap dress, an ivory trouser suit.",
-    k5: "Your reply", bis: "by 23 December", zusT: "Are you in?", zusP: "Tell us by Wednesday, 23 December, who’s coming and who eats what. You’ll get everything else on WhatsApp.",
+    k5: "Your reply", bis: "by 30 December, 3 pm", zusT: "Are you in?", zusP: "Tell us by Wednesday, 30 December, 3 pm, who’s coming and who eats what. You’ll get everything else on WhatsApp.",
     s1: "What’s your name?", s2: "How many of you are coming?", s3: "How can we reach you?", weiter: "Next", zurueck: "Back", fName: "Your name", fPers: "Guests", fDavon: "Food", veg: "vegetarian", vegN: "For how many?", vegH: "Only tick this if someone in your group eats vegetarian.", fTel: "Your WhatsApp number",
     telH: "Include the country code. We only use your details to plan this gala.", senden: "Confirm my place",
-    zuT: "Replies are closed", zuP: "The deadline was 23 December. Please contact your hosts directly.", gast: "A private invitation from Annika, Lisa, Domenic and Moritz", fuss: "Venue: Terra IóN winery, Carretera Capdellà, 07150 Andratx, Mallorca",
+    zuT: "Replies are closed", zuP: "The deadline was 30 December, 3 pm. Please contact your hosts directly.", gast: "A private invitation from Annika, Lisa, Domenic and Moritz", fuss: "Venue: Terra IóN winery, Carretera Capdellà, 07150 Andratx, Mallorca",
     alt1: "Green velvet sofa and floor lamp in front of the bar, with a draped curtain above", alt2: "Stone vault of the wine bar with patterned armchairs, the counter and a view of the barrels",
     alt3: "The Terra IóN wine bar: a large round wooden shelf with five lit wine bottles behind draped fabric", alt4: "View through open curtains to the lit wine bar",
   };
