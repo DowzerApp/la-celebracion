@@ -13,7 +13,7 @@
   /* Sprache: Deutsch steht im HTML, Englisch hier */
   const ION = '<span class="ion">IóN</span>';
   const EN = {
-    titel: "Pre-New Year’s Eve Gala", wann: "Wednesday, 30 December 2026, from 5 pm<br>Terra IóN winery, Andratx", knopf: "I’ll be there",
+    titel: "Pre-New Year’s Eve Gala", wann: "Wednesday, 30 December 2026, from 5 pm<br>Terra IóN winery, Andratx", knopf: "I’ll be there", mit: "<b>Bring family &amp; friends.</b> Reply by 30 December, 3 pm.",
     vor1: "One day", vor2: "early", nachT: "We’re celebrating a day early",
     nachP: "New Year’s Eve is on the 31st. We’re raising our glasses on the 30th, with you, good food and music at the Terra IóN winery.",
     k1: "The evening", datum: "30 December 2026", z1: "5 to 8 pm", z1T: "Welcome, Meet, Drink &amp; Talk", z1P: "Arrive and raise a glass from 5 pm, with aperitivos at the wine truck. From 6 to 8 pm, meet new people, glass of wine in hand.",
@@ -187,7 +187,7 @@
     } catch { $("#form-f").textContent = W[lang].eNetz; }
     finally { knopf.disabled = false; knopf.innerHTML = vorher; }
   });
-  if (Date.now() >= FRIST) { $("#formular").hidden = true; $("#zu").hidden = false; }
+  if (Date.now() >= FRIST) { $("#formular").hidden = true; $("#zu").hidden = false; $("#mitbringen").hidden = true; }
 
   /* Wer schon zugesagt hat, sieht beim nächsten Besuch seinen Stand. #ich=… ist der persönliche Link aus der Gästeliste. */
   (async () => {
