@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const $ = (s, w = document) => w.querySelector(s), $$ = (s, w = document) => [...w.querySelectorAll(s)];
-  const PREIS = 99, MAX = 12, FRIST = Date.parse("2026-12-30T15:00:00+01:00");
+  const PREIS = 85, MAX = 12, FRIST = Date.parse("2026-12-30T15:00:00+01:00");
   const reduziert = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* Der Auftakt startet erst, wenn die Seite wirklich zu sehen ist */
@@ -340,7 +340,7 @@
   const z = $("[data-zaehl]");
   new IntersectionObserver(([e], o) => {
     if (!e.isIntersecting) return; o.disconnect(); const t0 = performance.now();
-    const tick = (t) => { const k = kl((t - t0) / 1400); z.textContent = Math.round(99 * (1 - (1 - k) ** 4)); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+    const tick = (t) => { const k = kl((t - t0) / 1400); z.textContent = Math.round(PREIS * (1 - (1 - k) ** 4)); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
   }, { threshold: 0.5 }).observe(z);
 
   /* Goldstaub im Auftakt, ruht außerhalb des Bildes */
