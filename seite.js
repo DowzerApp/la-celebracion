@@ -22,6 +22,7 @@
     k2: "The place", barT: "A vault, a bar, plenty of wine", k3: "The ticket", pp: "per person",
     idee: "<b>The menu is our idea for the catering.</b> What we serve depends on how many of you join. The price stays the same.",
     zahlung: "All included in the price. After you reply, we’ll message you on WhatsApp with how to pay. Your place is confirmed once your payment arrives.",
+    karte: "Open in Google Maps",
     b1: "To start", b1p: "Charcuterie and cheese, olives, pickles, crisps, filled puff pastry parcels, tortilla", b2: "Warm", b2p: "Lasagne with meat and vegetarian, braised beef shoulder, albondigas, oven-baked salmon, potato gratin, roast potatoes, baby potatoes, roast vegetables", b3: "Salads and cold dishes", b3p: "Hummus with greens, Greek salad, beetroot salad, beans and tuna, pasta salad", b4: "On the side", b4p: "Lemon and dill dip, curry and date dip, pepper and walnut dip, alioli, bread", b5: "Sweets", b5p: "Cheesecake with berries, nut bars, ice cream bar with five flavours and toppings, popcorn", g1: "Open bar", g1p: "Beer, wine, gin and tonic, soft drinks, Bloody Mary, Skinny Bitch",
     k4: "Dress code", dressP: "Bring out your very best: evening gown or cocktail dress, suit, black tie or chinos with a shirt. Nothing is too much on this night.",
     dressH: "Ideas for men: suits in blue, grey and sand, black tie, a burgundy dinner jacket, chinos with a shirt.", dressD: "Ideas for women: evening gowns in gold, burgundy and midnight blue, a cocktail dress, a wrap dress, an ivory trouser suit.",
