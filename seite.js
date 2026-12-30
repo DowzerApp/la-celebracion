@@ -22,7 +22,7 @@
     k2: "The place", barT: "A vault, a bar, plenty of wine", k3: "The ticket", pp: "per person",
     idee: "<b>The menu is our idea for the catering.</b> What we serve depends on how many of you join. The price stays the same.",
     zahlung: "All included in the price. After you reply, we’ll message you on WhatsApp with how to pay. Your place is confirmed once your payment arrives.",
-    karte: "Open in Google Maps",
+    karte: "Open in Google Maps", k6: "Rides", k6b: "guests only", tafT: "Who’s driving?", tafP: "See who is coming by car with free seats and who is looking for a lift. Just message each other on WhatsApp.",
     b1: "To start", b1p: "Charcuterie and cheese, olives, pickles, crisps, filled puff pastry parcels, tortilla", b2: "Warm", b2p: "Lasagne with meat and vegetarian, braised beef shoulder, albondigas, oven-baked salmon, potato gratin, roast potatoes, baby potatoes, roast vegetables", b3: "Salads and cold dishes", b3p: "Hummus with greens, Greek salad, beetroot salad, beans and tuna, pasta salad", b4: "On the side", b4p: "Lemon and dill dip, curry and date dip, pepper and walnut dip, alioli, bread", b5: "Sweets", b5p: "Cheesecake with berries, nut bars, ice cream bar with five flavours and toppings, popcorn", g1: "Open bar", g1p: "Beer, wine, gin and tonic, soft drinks, Bloody Mary, Skinny Bitch",
     k4: "Dress code", dressP: "Bring out your very best: evening gown or cocktail dress, suit, black tie or chinos with a shirt. Nothing is too much on this night.",
     dressH: "Ideas for men: suits in blue, grey and sand, black tie, a burgundy dinner jacket, chinos with a shirt.", dressD: "Ideas for women: evening gowns in gold, burgundy and midnight blue, a cocktail dress, a wrap dress, an ivory trouser suit.",
@@ -63,7 +63,7 @@
     $$("[data-alt]").forEach((e) => (e.alt = T[e.dataset.alt]));
     $$("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
     $$(".fehler").forEach((e) => (e.textContent = "")); $$("[aria-invalid]").forEach((e) => e.removeAttribute("aria-invalid"));
-    zeigen(); schrittZeigen(); if (fertig) danke();
+    zeigen(); schrittZeigen(); if (fertig) danke(); window.GalaTafel?.sprache(l);
     try { localStorage.setItem("gala-sprache", l); } catch {}
   }
 
@@ -182,7 +182,7 @@
       const r = await rpc("gala_zusagen", { p_name: name, p_telefon: telefon, p_personen: stand.personen, p_vegetarisch: stand.vegetarisch, p_pescetarisch: 0, p_vegan: 0, p_sprache: lang, p_website: $("#website").value, p_von: von, p_schluessel: schluessel });
       schluessel = r?.schluessel || ""; merken(schluessel);
       const ganz = schluessel ? await rpc("gala_meine", { p_schluessel: schluessel }).catch(() => null) : null;
-      fertig = ganz || { name, personen: stand.personen, code: r?.code, treffer: [] }; bestaetigt();
+      fertig = ganz || { name, personen: stand.personen, code: r?.code, treffer: [] }; bestaetigt(); window.GalaTafel?.nummer(telefon);
       $("#danke").focus({ preventScroll: true });
       $("#zusage").scrollIntoView({ behavior: reduziert ? "auto" : "smooth" });
     } catch { $("#form-f").textContent = W[lang].eNetz; }
@@ -199,7 +199,7 @@
     try {
       const d = await rpc("gala_meine", { p_schluessel: k });
       if (!d) return void (ich || merken(""));
-      schluessel = k; merken(k); fertig = d; fuellen(d); bestaetigt();
+      schluessel = k; merken(k); fertig = d; fuellen(d); bestaetigt(); window.GalaTafel?.nummer(d.telefon);
       if (ich) $("#zusage").scrollIntoView({ behavior: "instant" });
     } catch {}
   })();
@@ -208,6 +208,7 @@
   let start = new URLSearchParams(location.search).get("lang");
   try { start ||= localStorage.getItem("gala-sprache"); } catch {}
   sprache((start || navigator.language || "de").startsWith("de") ? "de" : "en");
+  window.GalaTafel?.start($("#tafel"), lang);
 
   // Für die Gastgeber: fünfmal kurz hintereinander aufs Logo tippen öffnet die Gästeliste (dort gilt das Kennwort)
   let tipps = 0, ruhe;
